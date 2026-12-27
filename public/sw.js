@@ -1,5 +1,5 @@
-const CACHE = 'ascend-v1';
-const ASSETS = ['./', './index.html', './manifest.json', './icon.svg'];
+const CACHE = 'ascend-v3';
+const ASSETS = ['./', './index.html', './manifest.json', './icon.svg', './quran.json'];
 
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(ASSETS)));
