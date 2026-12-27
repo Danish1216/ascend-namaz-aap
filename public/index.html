@@ -1,1 +1,413 @@
+<!DOCTYPE html>
+<html lang="bn" data-theme="dark">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"/>
+<title>Ascend 🕌 Namaz o Dowa</title>
+<link rel="manifest" href="manifest.json"/>
+<meta name="theme-color" content="#22c55e"/>
+<link rel="icon" href="icon.svg"/>
+<style>
+:root{--bg1:#0b3d2e;--bg2:#0f172a;--bg3:#052e16;--card:rgba(30,41,59,.82);--text:#e2e8f0;--muted:#94a3b8;--accent:#22c55e;--accent2:#facc15;--border:rgba(51,65,85,.9);--input-bg:rgba(11,18,32,.75);--user-bg:#14532d}
+[data-theme="light"]{--bg1:#ecfdf5;--bg2:#fefce8;--bg3:#f0fdf4;--card:rgba(255,255,255,.88);--text:#0f172a;--muted:#64748b;--accent:#16a34a;--accent2:#ca8a04;--border:rgba(148,163,184,.45);--input-bg:rgba(255,255,255,.85);--user-bg:#bbf7d0}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,"Noto Sans Bengali",sans-serif;color:var(--text);
+  background:radial-gradient(1200px 600px at 10% -10%,var(--bg1),transparent 60%),
+    radial-gradient(1000px 700px at 110% 110%,var(--bg3),transparent 60%),
+    linear-gradient(160deg,var(--bg2),var(--bg1) 45%,var(--bg3));
+  background-attachment:fixed;min-height:100vh}
+header{position:relative;padding:20px 16px 14px;text-align:center;border-bottom:1px solid var(--border);
+  background:linear-gradient(180deg,var(--card),transparent);backdrop-filter:blur(6px)}
+header h1{margin:0;font-size:22px;background:linear-gradient(90deg,var(--accent),var(--accent2));
+  -webkit-background-clip:text;background-clip:text;color:transparent}
+header p{margin:6px 0 0;color:var(--muted);font-size:13px}
+.theme-toggle{position:absolute;top:12px;right:12px;width:40px;height:40px;border-radius:50%;
+  border:1px solid var(--border);background:var(--card);color:var(--text);font-size:18px;cursor:pointer}
+.wrap{max-width:900px;margin:auto;padding:16px}
+.tabs{display:flex;gap:8px;margin:12px 0;flex-wrap:wrap}
+.tab{flex:1;min-width:100px;padding:10px;border:1px solid var(--border);background:var(--card);
+  color:var(--text);border-radius:10px;cursor:pointer;backdrop-filter:blur(6px)}
+.tab.active{border-color:var(--accent);color:var(--accent)}
+input,select,button{font:inherit}
+.search{width:100%;padding:12px;border-radius:10px;border:1px solid var(--border);background:var(--input-bg);color:var(--text);margin-bottom:12px}
+.card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:14px;margin:10px 0;backdrop-filter:blur(8px)}
+.card h3{margin:0 0 8px;color:var(--accent);font-size:17px}
+.arabic{font-size:18px;line-height:1.8;direction:rtl;text-align:right;margin:8px 0}
+.label{color:var(--muted);font-size:12px;margin-top:8px}
+.source{font-size:12px;color:var(--muted);margin-top:8px;border-top:1px dashed var(--border);padding-top:8px}
+.chat-box{height:330px;overflow:auto;background:var(--input-bg);border:1px solid var(--border);border-radius:12px;padding:10px}
+.msg{margin:8px 0;padding:10px;border-radius:10px;max-width:90%}
+.user{background:var(--user-bg);margin-left:auto}
+.bot{background:var(--card)}
+.chat-input{display:flex;gap:8px;margin-top:10px}
+.chat-input input{flex:1;padding:12px;border-radius:10px;border:1px solid var(--border);background:var(--input-bg);color:var(--text)}
+.chat-input button{padding:12px 16px;border:0;border-radius:10px;background:linear-gradient(90deg,var(--accent),#16a34a);color:#052e16;font-weight:700;cursor:pointer}
+.hidden{display:none}
+.note{font-size:12px;color:var(--muted);margin-top:14px}
+.times-header{text-align:center;margin:10px 0 14px;padding:12px;border:1px solid var(--border);border-radius:12px;background:var(--card);backdrop-filter:blur(8px)}
+.date-line{font-size:14px;font-weight:600;color:var(--accent);margin-bottom:4px}
+.clock-line{font-size:20px;font-weight:700}
+.mode-switch{display:flex;gap:8px;margin:10px 0}
+.mode-btn{flex:1;padding:8px;border:1px solid var(--border);background:var(--card);color:var(--text);border-radius:8px;cursor:pointer}
+.mode-btn.active{border-color:var(--accent);color:var(--accent)}
+.row{display:flex;align-items:center;gap:10px;margin:10px 0;padding:10px 12px;border:1px solid var(--border);border-radius:10px;background:var(--input-bg);flex-wrap:wrap}
+.row label{font-size:13px;color:var(--muted)}
+.row select,.row input{flex:1;min-width:120px;padding:8px 10px;border-radius:8px;border:1px solid var(--border);background:var(--card);color:var(--text)}
+.prayer-grid{display:grid;grid-template-columns:1fr;gap:10px}
+@media(min-width:600px){.prayer-grid{grid-template-columns:1fr 1fr}}
+.prayer-card{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 14px;border:1px solid var(--border);border-radius:14px;background:var(--card)}
+.p-name{font-size:15px;font-weight:700;color:var(--accent)}
+.p-ar{font-size:14px;direction:rtl;color:var(--muted)}
+.p-en{font-size:12px;color:var(--muted)}
+.p-time{font-size:18px;font-weight:800}
+.p-end{font-size:12px;color:var(--muted)}
+.forbidden-card{padding:12px 14px;margin:10px 0;border-left:4px solid #ef4444;border-radius:10px;background:var(--card)}
+.f-title{font-size:14px;font-weight:700;color:#ef4444}
+.f-ar{font-size:13px;direction:rtl;color:var(--muted)}
+.f-en{font-size:12px;color:var(--muted)}
+.section-title{margin:18px 0 8px;font-size:16px;color:var(--accent)}
+.notif-btn{width:100%;padding:12px;margin:10px 0;border:0;border-radius:10px;background:linear-gradient(90deg,var(--accent),#16a34a);color:#052e16;font-weight:700;cursor:pointer;font-size:15px}
+.notif-btn.enabled{background:linear-gradient(90deg,#16a34a,#15803d);color:#fff}
+.loading{text-align:center;color:var(--muted);padding:20px}
+</style>
+</head>
+<body>
+<header>
+  <button id="themeToggle" class="theme-toggle">☀️</button>
+  <h1>Ascend 🕌 Namaz o Dowa</h1>
+  <p>কুরআন ও সহীহ হাদীসের আলোকে নামাজের ধাপ, দোয়া ও সময়সূচি</p>
+</header>
+<div class="wrap">
+  <div class="tabs">
+    <button class="tab active" data-tab="list">নামাজ ও দোয়া</button>
+    <button class="tab" data-tab="times">সময়সূচি</button>
+    <button class="tab" data-tab="chat">চ্যাট</button>
+  </div>
 
+  <section id="listSection">
+    <input id="search" class="search" placeholder="সার্চ: অজু, সানা, রুকু, দোয়া..."/>
+    <div id="cards"></div>
+  </section>
+
+  <section id="timesSection" class="hidden">
+    <div class="times-header">
+      <div id="dateLine" class="date-line"></div>
+      <div id="clockLine" class="clock-line"></div>
+    </div>
+    <div class="mode-switch">
+      <button id="modeBD" class="mode-btn active">🇧🇩 বাংলাদেশ</button>
+      <button id="modeWorld" class="mode-btn">🌍 বিশ্বব্যাপী</button>
+    </div>
+    <div id="bdMode">
+      <div class="row"><label>জেলা:</label><select id="district"></select></div>
+    </div>
+    <div id="worldMode" class="hidden">
+      <div class="row"><label>দেশ:</label><select id="country"></select></div>
+      <div class="row"><label>শহর:</label><input id="cityInput" placeholder="London, New York..."/><button id="fetchWorldBtn" style="padding:8px 12px;border:0;border-radius:8px;background:var(--accent);color:#052e16;font-weight:700;cursor:pointer">আনুন</button></div>
+    </div>
+    <div id="prayerCards" class="loading">সময় লোড হচ্ছে…</div>
+    <h3 class="section-title">🚫 নামাজের নিষিদ্ধ সময়</h3>
+    <div id="forbiddenCards"></div>
+    <button id="enableNotifBtn" class="notif-btn">🔔 নামাজের নোটিফিকেশন চালু করুন</button>
+    <p class="note" id="sourceNote"></p>
+  </section>
+
+  <section id="chatSection" class="hidden">
+    <div id="chatBox" class="chat-box"></div>
+    <div class="chat-input">
+      <input id="chatInput" placeholder="প্রশ্ন: রুকুতে কী পড়ব?"/>
+      <button id="sendBtn">পাঠান</button>
+    </div>
+    <p class="note">Ascend 🕌 Namaz o Dowa — ডেটা-ভিত্তিক সহায়ক।</p>
+  </section>
+</div>
+
+<script>
+const DATA = [
+{id:"s1",cat:"নামাজ",title:"অজু",arabic:"",bangla:"নামাজের পূর্বশর্ত পবিত্রতা। অজু ছাড়া নামাজ কবুল হয় না।",meaning:"সূরা মায়িদা: ৬ ও সহীহ হাদীসে অজুর নির্দেশ।",source:"সূরা মায়িদা: ৬"},
+{id:"s2",cat:"নামাজ",title:"নিয়ত ও তাকবীরে তাহরীমা",arabic:"আল্লাহু আকবার",bangla:"কিবলামুখী হয়ে মনে মনে নিয়ত করুন। দুই হাত উঠিয়ে আল্লাহু আকবার বলে শুরু করুন।",meaning:"আল্লাহ সর্বশ্রেষ্ঠ।",source:"সহীহ হাদীস"},
+{id:"s3",cat:"নামাজ",title:"সানা",arabic:"সুবহানাকা আল্লাহুম্মা ওয়া বিহামদিকা, ওয়া তাবারাকাসমুকা, ওয়া তা'আলা জাদুকা, ওয়া লা ইলাহা গাইরুকা",bangla:"তাকবীরের পর হাত বাঁধা অবস্থায় সানা পড়ুন।",meaning:"হে আল্লাহ! আপনার প্রশংসা ও পবিত্রতার বর্ণনা করছি, আপনার নাম বরকতময়, আপনার মর্যাদা সুউচ্চ এবং আপনি ছাড়া কোনো সত্য উপাস্য নেই।",source:"সহীহ হাদীস"},
+{id:"s4",cat:"নামাজ",title:"কিরাত: সূরা ফাতিহা",arabic:"বিসমিল্লাহির রাহমানির রাহীম",bangla:"আউযুবিল্লাহ ও বিসমিল্লাহ পড়ে সূরা ফাতিহা ও অন্য সূরা তিলাওয়াত করুন।",meaning:"পরম করুণাময় অসীম দয়ালু আল্লাহর নামে।",source:"সূরা ফাতিহা"},
+{id:"s5",cat:"নামাজ",title:"রুকু",arabic:"সুবহানা রব্বিয়াল আযীম",bangla:"আল্লাহু আকবার বলে রুকুতে যান। পিঠ সোজা রাখুন, হাঁটু শক্ত করে ধরুন। কমপক্ষে ১ বার, ৩ বার সুন্নাত।",meaning:"আমার মহান রবের পবিত্রতা বর্ণনা করছি।",source:"সহীহ হাদীস"},
+{id:"s6",cat:"নামাজ",title:"রুকু থেকে ওঠা (কওমা)",arabic:"সামিয়াল্লাহু লিমান হামিদাহ; রব্বানা ওয়ালাকাল হামদ",bangla:"রুকু থেকে মাথা উঠিয়ে সোজা হয়ে দাঁড়ান।",meaning:"আল্লাহ তার কথা শুনেছেন, যে তাঁর প্রশংসা করেছে। হে আমাদের রব! সকল প্রশংসা আপনারই।",source:"সহীহ হাদীস"},
+{id:"s7",cat:"নামাজ",title:"সিজদা",arabic:"সুবহানা রব্বিয়াল আলা",bangla:"আল্লাহু আকবার বলে সিজদায় যান। সাতটি অঙ্গ মাটিতে রাখুন। কমপক্ষে ১ বার, ৩ বার সুন্নাত।",meaning:"আমার সর্বোচ্চ রবের পবিত্রতা বর্ণনা করছি।",source:"সহীহ হাদীস"},
+{id:"s8",cat:"নামাজ",title:"দুই সিজদার মাঝে বসা",arabic:"রব্বিগফিরলী",bangla:"প্রথম সিজদা থেকে উঠে বাম পায়ের উপর বসুন, ডান পা খাড়া রাখুন।",meaning:"হে আমার রব! আমাকে ক্ষমা করুন।",source:"সহীহ হাদীস"},
+{id:"s9",cat:"নামাজ",title:"তাশাহহুদ (আত্তাহিয়্যাতু)",arabic:"আত্তাহিয়্যাতু লিল্লাহি ওয়াস্সালাওয়াতু ওয়াত্তায়্যিবাতু... আশহাদু আল্লা ইলাহা ইল্লাল্লাহু ওয়া আশহাদু আন্না মুহাম্মাদান আবদুহু ওয়া রাসূলুহু",bangla:"দ্বিতীয় সিজদা থেকে উঠে বসে তাশাহহুদ পড়ুন। ডান হাতের তর্জনী দিয়ে ইশারা করুন।",meaning:"সকল ইবাদত আল্লাহর জন্য। আমি সাক্ষ্য দিচ্ছি আল্লাহ ছাড়া কোনো সত্য উপাস্য নেই এবং মুহাম্মাদ (ﷺ) তাঁর বান্দা ও রাসূল।",source:"সহীহ হাদীস"},
+{id:"s10",cat:"নামাজ",title:"দরূদ শরীফ",arabic:"আল্লাহুম্মা সল্লি আলা মুহাম্মাদিও ওয়া আলা আলি মুহাম্মাদিন...",bangla:"তাশাহহুদের পর নবী করীম (ﷺ)-এর উপর দরূদ পাঠ করুন।",meaning:"হে আল্লাহ! মুহাম্মাদ ও তাঁর পরিবারের উপর রহমত ও বরকত বর্ষণ করুন।",source:"সহীহ হাদীস"},
+{id:"s11",cat:"নামাজ",title:"দোয়া মাসূরা",arabic:"আল্লাহুম্মা ইন্নী যলামতু নাফসী যুলমান কাসীরা... ফাগফিরলী মাগফিরাতাম মিন ইনদিকা ওয়ারহামনী",bangla:"দরূদের পর দোয়া মাসূরা পড়ুন।",meaning:"হে আল্লাহ! আমি নিজের উপর অনেক জুলুম করেছি। আপনি ছাড়া কেউ গুনাহ ক্ষমা করতে পারে না। আমাকে ক্ষমা করুন ও রহম করুন।",source:"সহীহ হাদীস"},
+{id:"s12",cat:"নামাজ",title:"সালাম ফেরানো",arabic:"আসসালামু আলাইকুম ওয়া রাহমাতুল্লাহ",bangla:"ডানে ও বামে মুখ ফিরিয়ে সালাম ফেরান।",meaning:"আপনাদের উপর শান্তি ও আল্লাহর রহমত বর্ষিত হোক।",source:"সহীহ হাদীস"},
+{id:"d1",cat:"দোয়া",title:"ক্ষমা ও রহমতের দোয়া",arabic:"আল্লাহুম্মাগফিরলী, ওয়ারহামনী, ওয়াজবুরনী, ওয়াহদিনী, ওয়ারযুকনী",bangla:"দৈনন্দিন জীবনে ক্ষমা, রহমত, হেদায়াত ও রিযিকের দোয়া।",meaning:"হে আল্লাহ! আমাকে ক্ষমা করুন, রহম করুন, ক্ষয়ক্ষতি পূরণ করুন, হেদায়াত করুন এবং রিযিক দান করুন।",source:"সহীহ হাদীস"},
+{id:"d2",cat:"দোয়া",title:"জান্নাত ও জাহান্নাম থেকে মুক্তির দোয়া",arabic:"রব্বানা আতিনা ফিদ্দুনইয়া হাসানাতাও ওয়া ফিল আখিরাতি হাসানাতাও ওয়া কিনা আযাবান নার",bangla:"দুনিয়া ও আখিরাতের কল্যাণ এবং জাহান্নাম থেকে মুক্তির দোয়া।",meaning:"হে আমাদের রব! আমাদের দুনিয়াতে কল্যাণ দান করুন, আখিরাতেও কল্যাণ দান করুন এবং জাহান্নামের আযাব থেকে রক্ষা করুন।",source:"সূরা বাকারা: ২০১"},
+{id:"d3",cat:"দোয়া",title:"পিতা-মাতার জন্য দোয়া",arabic:"রব্বিরহামহুমা কামা রাব্বায়ানি সাগীরা",bangla:"পিতা-মাতার জন্য রহমতের দোয়া।",meaning:"হে আমার রব! তাদের প্রতি রহম করুন, যেমন তারা শৈশবে আমাকে লালন-পালন করেছেন।",source:"সূরা ইসরা: ২৪"}
+];
+
+const savedTheme = localStorage.getItem('ascend-theme') || 'dark';
+document.documentElement.setAttribute('data-theme', savedTheme);
+const themeToggle = document.getElementById('themeToggle');
+themeToggle.textContent = savedTheme === 'dark' ? '☀️' : '🌙';
+themeToggle.addEventListener('click', () => {
+  const cur = document.documentElement.getAttribute('data-theme');
+  const next = cur === 'dark' ? 'light' : 'dark';
+  document.documentElement.setAttribute('data-theme', next);
+  localStorage.setItem('ascend-theme', next);
+  themeToggle.textContent = next === 'dark' ? '☀️' : '🌙';
+});
+
+const cardsEl = document.getElementById('cards');
+const searchEl = document.getElementById('search');
+const chatBox = document.getElementById('chatBox');
+const chatInput = document.getElementById('chatInput');
+const sendBtn = document.getElementById('sendBtn');
+
+function cardHTML(i){ return `<div class="card"><h3>${i.title}</h3>${i.arabic?`<div class="arabic">${i.arabic}</div>`:''}<div class="label">বাংলা নির্দেশনা</div><div>${i.bangla}</div><div class="label">অর্থ</div><div>${i.meaning}</div><div class="source">সূত্র: ${i.source}</div></div>`; }
+function render(list){ cardsEl.innerHTML = list.length ? list.map(cardHTML).join('') : '<div class="card">কিছু পাওয়া যায়নি।</div>'; }
+function searchData(q){
+  q = q.trim().toLowerCase(); if(!q) return DATA;
+  const terms = q.split(/\s+/).filter(Boolean);
+  return DATA.map(i => {
+    const txt = `${i.title} ${i.bangla} ${i.meaning} ${i.arabic} ${i.source}`.toLowerCase();
+    let sc = 0; terms.forEach(t => { if(txt.includes(t)) sc++; });
+    return {i, sc};
+  }).filter(x => x.sc > 0).sort((a,b) => b.sc - a.sc).map(x => x.i);
+}
+searchEl.addEventListener('input', () => render(searchData(searchEl.value)));
+render(DATA);
+
+function addMsg(t, c){ const d = document.createElement('div'); d.className = `msg ${c}`; d.innerHTML = t; chatBox.appendChild(d); chatBox.scrollTop = chatBox.scrollHeight; }
+function botAnswer(q){
+  const r = searchData(q);
+  if(!r.length) return 'দুঃখিত, ডেটা পাওয়া যায়নি। চেষ্টা করুন: অজু, সানা, রুকু, সিজদা, তাশাহহুদ, দোয়া।';
+  return r.slice(0,2).map(i => `<b>${i.title}</b><br>${i.arabic?`<span class="arabic">${i.arabic}</span><br>`:''}${i.bangla}<br><i>অর্থ:</i> ${i.meaning}<br><small>সূত্র: ${i.source}</small>`).join('<hr>');
+}
+function sendChat(){ const q = chatInput.value.trim(); if(!q) return; addMsg(q, 'user'); chatInput.value = ''; setTimeout(() => addMsg(botAnswer(q), 'bot'), 250); }
+sendBtn.addEventListener('click', sendChat);
+chatInput.addEventListener('keydown', e => { if(e.key === 'Enter') sendChat(); });
+addMsg('আসসালামু আলাইকুম। আমি <b>Ascend 🕌 Namaz o Dowa</b>।', 'bot');
+
+const METHODS = { Bangladesh: 1, Pakistan: 1, India: 1, 'Saudi Arabia': 4, UAE: 4, Qatar: 4, Kuwait: 4, 'United States': 2, Canada: 2, 'United Kingdom': 15, Turkey: 13, Egypt: 5, Indonesia: 20, Malaysia: 17, default: 3 };
+const methodFor = c => METHODS[c] || METHODS.default;
+
+const IFB = {
+  Dhaka:{bn:'ঢাকা',off:0}, Chattogram:{bn:'চট্টগ্রাম',off:-5}, Sylhet:{bn:'সিলেট',off:-6},
+  Rajshahi:{bn:'রাজশাহী',off:6}, Khulna:{bn:'খুলনা',off:2}, Barishal:{bn:'বরিশাল',off:2},
+  Rangpur:{bn:'রংপুর',off:8}, Mymensingh:{bn:'ময়মনসিংহ',off:3}, Comilla:{bn:'কুমিল্লা',off:-3},
+  Noakhali:{bn:'নোয়াখালী',off:-4}, Bogura:{bn:'বগুড়া',off:7}, "Cox's Bazar":{bn:'কক্সবাজার',off:-7},
+  Panchagarh:{bn:'পঞ্চগড়',off:10}, Thakurgaon:{bn:'ঠাকুরগাঁও',off:10}, Dinajpur:{bn:'দিনাজপুর',off:10}
+};
+const COUNTRIES = ['Bangladesh','India','Pakistan','Saudi Arabia','United Arab Emirates','United Kingdom','United States','Canada','Australia','Malaysia','Indonesia','Turkey','Egypt','Qatar','Kuwait','South Africa','France','Germany','Italy','Spain','Russia','China','Japan','South Korea','Brazil','Nigeria','Kenya','Morocco','Nepal','Sri Lanka','Singapore','Thailand','Philippines','New Zealand','Norway','Sweden','Netherlands','Belgium','Switzerland','Poland','Ireland'];
+
+const FALLBACK = { Fajr:'05:12', Dhuhr:'12:05', Asr:'15:20', Maghrib:'17:15', Isha:'18:40', Sunrise:'06:35' };
+let currentPrayers = null;
+let currentMode = 'bd';
+
+function addMin(hhmm, m){ const [h,mi]=hhmm.split(':').map(Number); const d=new Date(2000,0,1,h,mi+m); return d.toTimeString().slice(0,5); }
+const clean = t => String(t).split(' ')[0];
+
+async function fetchTimes(city, country, districtOff = 0){
+  const now = new Date();
+  const ds = `${String(now.getDate()).padStart(2,'0')}-${String(now.getMonth()+1).padStart(2,'0')}-${now.getFullYear()}`;
+  const url = `https://api.aladhan.com/v1/timingsByCity/${ds}?city=${encodeURIComponent(city)}&country=${encodeURIComponent(country)}&method=${methodFor(country)}`;
+  const r = await fetch(url, { cache: 'no-store' });
+  const j = await r.json();
+  if(j.code !== 200) throw new Error('API ত্রুটি');
+  const t = j.data.timings;
+  const fajr = districtOff ? addMin(clean(t.Fajr), districtOff - 3) : clean(t.Fajr);
+  const maghrib = districtOff ? addMin(clean(t.Maghrib), districtOff + 3) : clean(t.Maghrib);
+  return {
+    prayers: [
+      { en:'Fajr', bn:'ফজর', ar:'الفجر', start:fajr, end:clean(t.Sunrise) },
+      { en:'Dhuhr', bn:'যোহর', ar:'الظهر', start:clean(t.Dhuhr), end:clean(t.Asr) },
+      { en:'Asr', bn:'আসর', ar:'العصر', start:clean(t.Asr), end:maghrib },
+      { en:'Maghrib', bn:'মাগরিব', ar:'المغرب', start:maghrib, end:clean(t.Isha) },
+      { en:'Isha', bn:'ইশা', ar:'العشاء', start:clean(t.Isha), end:fajr }
+    ],
+    forbidden: { sunrise: clean(t.Sunrise), zuhr: clean(t.Dhuhr), maghrib }
+  };
+}
+
+function buildFallback(off){
+  const f = FALLBACK;
+  return {
+    prayers: [
+      { en:'Fajr', bn:'ফজর', ar:'الفجر', start:addMin(f.Fajr, off), end:f.Sunrise },
+      { en:'Dhuhr', bn:'যোহর', ar:'الظهر', start:f.Dhuhr, end:f.Asr },
+      { en:'Asr', bn:'আসর', ar:'العصر', start:f.Asr, end:addMin(f.Maghrib, off) },
+      { en:'Maghrib', bn:'মাগরিব', ar:'المغرب', start:addMin(f.Maghrib, off), end:f.Isha },
+      { en:'Isha', bn:'ইশা', ar:'العشاء', start:f.Isha, end:addMin(f.Fajr, off) }
+    ],
+    forbidden: { sunrise:f.Sunrise, zuhr:f.Dhuhr, maghrib:addMin(f.Maghrib, off) }
+  };
+}
+
+function updateDateTime(){
+  const n = new Date();
+  const en = n.toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+  const bn = n.toLocaleDateString('bn-BD',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+  let ar = ''; try { ar = n.toLocaleDateString('ar-SA-u-ca-islamic',{weekday:'long',day:'numeric',month:'long',year:'numeric'}); } catch {}
+  document.getElementById('dateLine').innerHTML = `<div>📅 ${bn} | ${en}</div><div style="font-size:13px;color:var(--muted);direction:rtl">${ar}</div>`;
+  const tEn = n.toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'});
+  const tBn = n.toLocaleTimeString('bn-BD',{hour:'2-digit',minute:'2-digit'});
+  let tAr = ''; try { tAr = n.toLocaleTimeString('ar-SA',{hour:'2-digit',minute:'2-digit'}); } catch {}
+  document.getElementById('clockLine').innerHTML = `<div>🕐 ${tBn} | ${tEn}</div><div style="font-size:14px;color:var(--muted);direction:rtl">${tAr}</div>`;
+}
+
+function renderCards(list){
+  document.getElementById('prayerCards').innerHTML = `<div class="prayer-grid">${list.map(p => `
+    <div class="prayer-card">
+      <div><div class="p-name">${p.bn}</div><div class="p-ar">${p.ar}</div><div class="p-en">${p.en}</div></div>
+      <div style="text-align:right"><div class="p-time">${p.start}</div><div class="p-end">শেষ: ${p.end}</div></div>
+    </div>`).join('')}</div>`;
+}
+
+function renderForbidden(f){
+  const zuhrPrev = addMin(f.zuhr, -10);
+  const magPrev  = addMin(f.maghrib, -10);
+  document.getElementById('forbiddenCards').innerHTML = [
+    { bn:'সূর্যোদয়', ar:'وقت طلوع الشمس', en:'Sunrise', time:`${f.sunrise} – ${addMin(f.sunrise,15)}`, note:'সূর্য পুরোপুরি উঠে না যাওয়া পর্যন্ত নামাজ নিষিদ্ধ' },
+    { bn:'ঠিক দুপুর (যাওয়াল)', ar:'وقت استواء الشمس', en:'Zenith', time:`${zuhrPrev} – ${f.zuhr}`, note:'সূর্য ঠিক মাথার উপর থাকা পর্যন্ত নামাজ নিষিদ্ধ' },
+    { bn:'সূর্যাস্ত', ar:'وقت غروب الشمس', en:'Sunset', time:`${magPrev} – ${f.maghrib}`, note:'সূর্য হলুদ হয়ে ডুবতে শুরু করা পর্যন্ত নামাজ নিষিদ্ধ' }
+  ].map(x => `<div class="forbidden-card"><div class="f-title">🚫 ${x.bn}</div><div class="f-ar">${x.ar}</div><div class="f-en">${x.en}</div><div style="font-size:13px;margin-top:4px">${x.time}</div><div style="font-size:12px;color:var(--muted);margin-top:4px">${x.note}</div></div>`).join('');
+}
+
+async function loadBD(){
+  const key = document.getElementById('district').value;
+  const off = IFB[key]?.off || 0;
+  document.getElementById('prayerCards').innerHTML = '<div class="loading">লোড হচ্ছে…</div>';
+  try {
+    const data = await fetchTimes('Dhaka', 'Bangladesh', off);
+    currentPrayers = data.prayers;
+    renderCards(data.prayers);
+    renderForbidden(data.forbidden);
+    document.getElementById('sourceNote').textContent = `সূত্র: IFB (${IFB[key]?.bn}) + Aladhan API (মেথড ১)`;
+  } catch(e) {
+    const fb = buildFallback(off);
+    currentPrayers = fb.prayers;
+    renderCards(fb.prayers);
+    renderForbidden(fb.forbidden);
+    document.getElementById('sourceNote').textContent = '⚠ নমুনা সময় (ফলব্যাক) দেখানো হচ্ছে';
+  }
+}
+
+async function loadWorld(){
+  const c = document.getElementById('country').value;
+  const city = document.getElementById('cityInput').value.trim() || 'London';
+  document.getElementById('prayerCards').innerHTML = '<div class="loading">লোড হচ্ছে…</div>';
+  try {
+    const data = await fetchTimes(city, c);
+    currentPrayers = data.prayers;
+    renderCards(data.prayers);
+    renderForbidden(data.forbidden);
+    document.getElementById('sourceNote').textContent = `সূত্র: Aladhan API — ${city}, ${c} (মেথড ${methodFor(c)})`;
+  } catch(e) {
+    document.getElementById('prayerCards').innerHTML = `<div class="loading">লোড ব্যর্থ: ${e.message}</div>`;
+  }
+}
+
+let timers = [];
+function scheduleLocal(list){
+  timers.forEach(t => clearTimeout(t)); timers = [];
+  if(!('Notification' in window) || Notification.permission !== 'granted') return;
+  const now = new Date();
+  list.forEach(p => {
+    const [h, m] = p.start.split(':').map(Number);
+    const t = new Date(); t.setHours(h, m, 0, 0);
+    if(t <= now) t.setDate(t.getDate() + 1);
+    const d = t - now;
+    if(d > 0 && d < 24 * 60 * 60 * 1000) {
+      timers.push(setTimeout(() => {
+        new Notification(`🕌 ${p.bn} এর সময় হয়েছে`, { body: `${p.en} — ${p.start}`, icon: '/icon.svg' });
+      }, d));
+    }
+  });
+}
+
+async function enableNotifications(){
+  if(!('Notification' in window)){ alert('নোটিফিকেশন সাপোর্ট নেই'); return; }
+  const perm = await Notification.requestPermission();
+  if(perm !== 'granted'){ alert('পারমিশন দেওয়া হয়নি'); return; }
+  if(currentPrayers) scheduleLocal(currentPrayers);
+
+  try {
+    const r = await fetch('/api/vapid-public-key');
+    if(r.ok){
+      const { key } = await r.json();
+      const reg = await navigator.serviceWorker.ready;
+      const sub = await reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: urlB64ToU8(key) });
+      let city, country;
+      if(currentMode === 'bd'){ city = 'Dhaka'; country = 'Bangladesh'; }
+      else { city = document.getElementById('cityInput').value.trim() || 'London'; country = document.getElementById('country').value; }
+      await fetch('/api/subscribe', {
+        method: 'POST', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ subscription: sub, city, country })
+      });
+      const btn = document.getElementById('enableNotifBtn');
+      btn.textContent = `✅ চালু (${city}, ${country})`;
+      btn.classList.add('enabled');
+    }
+  } catch(e){ console.warn('Web Push failed:', e); }
+}
+
+function urlB64ToU8(s){
+  const pad = '='.repeat((4 - s.length % 4) % 4);
+  const b64 = (s + pad).replace(/-/g, '+').replace(/_/g, '/');
+  const raw = atob(b64);
+  return Uint8Array.from([...raw].map(c => c.charCodeAt(0)));
+}
+
+function populateDistricts(){
+  const sel = document.getElementById('district');
+  sel.innerHTML = Object.entries(IFB).map(([k,v]) => `<option value="${k}">${v.bn}</option>`).join('');
+  sel.value = 'Dhaka';
+}
+function populateCountries(){
+  const sel = document.getElementById('country');
+  sel.innerHTML = COUNTRIES.map(c => `<option value="${c}">${c}</option>`).join('');
+  sel.value = 'United Kingdom';
+}
+
+let _clockInterval = null;
+function initTimes(){
+  populateDistricts();
+  populateCountries();
+  updateDateTime();
+  if(!_clockInterval) _clockInterval = setInterval(updateDateTime, 60000);
+  loadBD();
+}
+
+document.querySelectorAll('.tab').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.tab').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    const t = btn.dataset.tab;
+    document.getElementById('listSection').classList.toggle('hidden', t !== 'list');
+    document.getElementById('timesSection').classList.toggle('hidden', t !== 'times');
+    document.getElementById('chatSection').classList.toggle('hidden', t !== 'chat');
+    if(t === 'times') initTimes();
+  });
+});
+document.getElementById('modeBD').addEventListener('click', () => {
+  currentMode = 'bd';
+  document.getElementById('modeBD').classList.add('active');
+  document.getElementById('modeWorld').classList.remove('active');
+  document.getElementById('bdMode').classList.remove('hidden');
+  document.getElementById('worldMode').classList.add('hidden');
+  loadBD();
+});
+document.getElementById('modeWorld').addEventListener('click', () => {
+  currentMode = 'world';
+  document.getElementById('modeWorld').classList.add('active');
+  document.getElementById('modeBD').classList.remove('active');
+  document.getElementById('worldMode').classList.remove('hidden');
+  document.getElementById('bdMode').classList.add('hidden');
+  loadWorld();
+});
+document.getElementById('district').addEventListener('change', () => { if(currentMode === 'bd') loadBD(); });
+document.getElementById('fetchWorldBtn').addEventListener('click', loadWorld);
+document.getElementById('enableNotifBtn').addEventListener('click', enableNotifications);
+
+if('serviceWorker' in navigator){
+  window.addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(console.error));
+}
+</script>
+</body>
+</html>
