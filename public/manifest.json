@@ -1,1 +1,16 @@
-
+{
+  "name": "Ascend 🕌 Namaz o Dowa",
+  "short_name": "Ascend",
+  "description": "নামাজের ধাপ, দোয়া ও বিশ্বব্যাপী সময়সূচি",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0f172a",
+  "theme_color": "#22c55e",
+  "lang": "bn",
+  "icons": [
+    { "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" },
+    { "src": "icon.svg", "sizes": "512x512", "type": "image/svg+xml", "purpose": "maskable" }
+  ]
+}
