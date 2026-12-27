@@ -7,6 +7,9 @@
 <link rel="manifest" href="manifest.json"/>
 <meta name="theme-color" content="#22c55e"/>
 <link rel="icon" href="icon.svg"/>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amiri+Quran&family=Noto+Sans+Bengali:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
 :root{--bg1:#0b3d2e;--bg2:#0f172a;--bg3:#052e16;--card:rgba(30,41,59,.82);--text:#e2e8f0;--muted:#94a3b8;--accent:#22c55e;--accent2:#facc15;--border:rgba(51,65,85,.9);--input-bg:rgba(11,18,32,.75);--user-bg:#14532d}
 [data-theme="light"]{--bg1:#ecfdf5;--bg2:#fefce8;--bg3:#f0fdf4;--card:rgba(255,255,255,.88);--text:#0f172a;--muted:#64748b;--accent:#16a34a;--accent2:#ca8a04;--border:rgba(148,163,184,.45);--input-bg:rgba(255,255,255,.85);--user-bg:#bbf7d0}
@@ -25,14 +28,14 @@ header p{margin:6px 0 0;color:var(--muted);font-size:13px}
   border:1px solid var(--border);background:var(--card);color:var(--text);font-size:18px;cursor:pointer}
 .wrap{max-width:900px;margin:auto;padding:16px}
 .tabs{display:flex;gap:8px;margin:12px 0;flex-wrap:wrap}
-.tab{flex:1;min-width:100px;padding:10px;border:1px solid var(--border);background:var(--card);
+.tab{flex:1;min-width:90px;padding:10px;border:1px solid var(--border);background:var(--card);
   color:var(--text);border-radius:10px;cursor:pointer;backdrop-filter:blur(6px)}
 .tab.active{border-color:var(--accent);color:var(--accent)}
 input,select,button{font:inherit}
 .search{width:100%;padding:12px;border-radius:10px;border:1px solid var(--border);background:var(--input-bg);color:var(--text);margin-bottom:12px}
 .card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:14px;margin:10px 0;backdrop-filter:blur(8px)}
 .card h3{margin:0 0 8px;color:var(--accent);font-size:17px}
-.arabic{font-size:18px;line-height:1.8;direction:rtl;text-align:right;margin:8px 0}
+.arabic{font-family:'Amiri Quran','Noto Naskh Arabic',serif;font-size:19px;line-height:1.9;direction:rtl;text-align:right;margin:8px 0}
 .label{color:var(--muted);font-size:12px;margin-top:8px}
 .source{font-size:12px;color:var(--muted);margin-top:8px;border-top:1px dashed var(--border);padding-top:8px}
 .chat-box{height:330px;overflow:auto;background:var(--input-bg);border:1px solid var(--border);border-radius:12px;padding:10px}
@@ -57,38 +60,88 @@ input,select,button{font:inherit}
 @media(min-width:600px){.prayer-grid{grid-template-columns:1fr 1fr}}
 .prayer-card{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 14px;border:1px solid var(--border);border-radius:14px;background:var(--card)}
 .p-name{font-size:15px;font-weight:700;color:var(--accent)}
-.p-ar{font-size:14px;direction:rtl;color:var(--muted)}
+.p-ar{font-size:14px;direction:rtl;color:var(--muted);font-family:'Amiri Quran',serif}
 .p-en{font-size:12px;color:var(--muted)}
 .p-time{font-size:18px;font-weight:800}
 .p-end{font-size:12px;color:var(--muted)}
 .forbidden-card{padding:12px 14px;margin:10px 0;border-left:4px solid #ef4444;border-radius:10px;background:var(--card)}
 .f-title{font-size:14px;font-weight:700;color:#ef4444}
-.f-ar{font-size:13px;direction:rtl;color:var(--muted)}
+.f-ar{font-size:13px;direction:rtl;color:var(--muted);font-family:'Amiri Quran',serif}
 .f-en{font-size:12px;color:var(--muted)}
 .section-title{margin:18px 0 8px;font-size:16px;color:var(--accent)}
 .notif-btn{width:100%;padding:12px;margin:10px 0;border:0;border-radius:10px;background:linear-gradient(90deg,var(--accent),#16a34a);color:#052e16;font-weight:700;cursor:pointer;font-size:15px}
 .notif-btn.enabled{background:linear-gradient(90deg,#16a34a,#15803d);color:#fff}
 .loading{text-align:center;color:var(--muted);padding:20px}
+
+/* Surah & Category styles */
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+.chip{padding:6px 12px;border-radius:20px;border:1px solid var(--border);background:var(--card);color:var(--text);font-size:12px;cursor:pointer}
+.chip:hover,.chip.active{border-color:var(--accent);color:var(--accent);background:var(--input-bg)}
+.surah-grid{display:grid;grid-template-columns:1fr;gap:8px}
+@media(min-width:600px){.surah-grid{grid-template-columns:1fr 1fr}}
+.surah-item{display:flex;align-items:center;gap:10px;padding:10px 12px;border:1px solid var(--border);border-radius:12px;background:var(--card);cursor:pointer;transition:.15s}
+.surah-item:hover{border-color:var(--accent);transform:translateY(-1px)}
+.surah-num{width:36px;height:36px;flex-shrink:0;border-radius:50%;background:var(--input-bg);border:1px solid var(--border);display:grid;place-items:center;font-size:13px;font-weight:700;color:var(--accent)}
+.surah-info{flex:1;min-width:0}
+.surah-en{font-weight:700;font-size:14px}
+.surah-bn{font-size:12px;color:var(--muted)}
+.surah-ar{font-family:'Amiri Quran',serif;font-size:18px;direction:rtl;color:var(--accent2)}
+
+/* Modal */
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.78);z-index:999;display:flex;align-items:center;justify-content:center;padding:10px}
+.modal-box{background:var(--bg2);border:1px solid var(--border);border-radius:16px;max-width:820px;width:100%;max-height:92vh;display:flex;flex-direction:column;overflow:hidden}
+.modal-head{padding:14px 16px;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;background:var(--card)}
+.modal-head h3{margin:0;color:var(--accent);font-size:17px}
+.modal-close{background:transparent;border:0;color:var(--text);font-size:24px;cursor:pointer;line-height:1}
+.modal-body{padding:14px;overflow:auto}
+.surah-banner{text-align:center;padding:14px;border-radius:12px;background:var(--card);border:1px solid var(--border);margin-bottom:12px}
+.surah-banner .b-ar{font-family:'Amiri Quran',serif;font-size:26px;color:var(--accent2);direction:rtl}
+.surah-banner .b-en{font-size:16px;font-weight:700;color:var(--accent);margin-top:4px}
+.surah-banner .b-meta{font-size:12px;color:var(--muted);margin-top:4px}
+.bismillah{font-family:'Amiri Quran',serif;font-size:22px;direction:rtl;text-align:center;color:var(--accent2);margin:10px 0 16px;padding:10px;border-bottom:1px dashed var(--border)}
+.ayah{padding:12px 0;border-bottom:1px dashed var(--border)}
+.ayah:last-child{border-bottom:0}
+.ayah-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}
+.ayah-badge{display:inline-block;background:var(--input-bg);border:1px solid var(--border);border-radius:20px;padding:2px 10px;font-size:12px;color:var(--accent);font-weight:600}
+.ayah-ar{font-family:'Amiri Quran',serif;font-size:22px;line-height:2;direction:rtl;text-align:right;color:var(--text)}
+.ayah-bn{font-size:15px;line-height:1.7;color:var(--text);margin-top:8px}
+.audio-wrap{margin:10px 0 14px}
+.audio-wrap audio{width:100%;border-radius:10px}
 </style>
 </head>
 <body>
 <header>
-  <button id="themeToggle" class="theme-toggle">☀️</button>
+  <button id="themeToggle" class="theme-toggle" aria-label="Theme">☀️</button>
   <h1>Ascend 🕌 Namaz o Dowa</h1>
-  <p>কুরআন ও সহীহ হাদীসের আলোকে নামাজের ধাপ, দোয়া ও সময়সূচি</p>
+  <p>কুরআন ও সহীহ হাদীসের আলোকে নামাজের ধাপ, ১১৪টি সূরা, দোয়া ও সময়সূচি</p>
 </header>
 <div class="wrap">
   <div class="tabs">
     <button class="tab active" data-tab="list">নামাজ ও দোয়া</button>
+    <button class="tab" data-tab="surah">সূরা (১১৪)</button>
     <button class="tab" data-tab="times">সময়সূচি</button>
     <button class="tab" data-tab="chat">চ্যাট</button>
   </div>
 
+  <!-- LIST + DUA TAB -->
   <section id="listSection">
-    <input id="search" class="search" placeholder="সার্চ: অজু, সানা, রুকু, দোয়া..."/>
+    <div class="chips" id="catChips">
+      <button class="chip active" data-cat="all">সব</button>
+      <button class="chip" data-cat="নামাজ">নামাজের ধাপ</button>
+      <button class="chip" data-cat="দোয়া">দোয়া সমগ্র</button>
+    </div>
+    <input id="search" class="search" placeholder="সার্চ: অজু, সানা, রুকু, ঘুমের দোয়া..."/>
     <div id="cards"></div>
   </section>
 
+  <!-- 114 SURAH TAB -->
+  <section id="surahSection" class="hidden">
+    <input id="surahSearch" class="search" placeholder="সূরা খুঁজুন: নাম বা নম্বর (যেমন: ফাতিহা, Yaseen, 112)..."/>
+    <div class="chips" id="quickChips"></div>
+    <div id="surahList" class="surah-grid loading">সূরার তালিকা লোড হচ্ছে…</div>
+  </section>
+
+  <!-- PRAYER TIMES TAB -->
   <section id="timesSection" class="hidden">
     <div class="times-header">
       <div id="dateLine" class="date-line"></div>
@@ -112,35 +165,61 @@ input,select,button{font:inherit}
     <p class="note" id="sourceNote"></p>
   </section>
 
+  <!-- CHAT TAB -->
   <section id="chatSection" class="hidden">
     <div id="chatBox" class="chat-box"></div>
     <div class="chat-input">
-      <input id="chatInput" placeholder="প্রশ্ন: রুকুতে কী পড়ব?"/>
+      <input id="chatInput" placeholder="প্রশ্ন: রুকুতে কী পড়ব? / ঘুমের দোয়া?"/>
       <button id="sendBtn">পাঠান</button>
     </div>
     <p class="note">Ascend 🕌 Namaz o Dowa — ডেটা-ভিত্তিক সহায়ক।</p>
   </section>
 </div>
 
+<!-- Surah Reader Modal -->
+<div id="surahModal" class="modal hidden">
+  <div class="modal-box">
+    <div class="modal-head">
+      <h3 id="modalTitle">সূরা</h3>
+      <button id="modalClose" class="modal-close">✕</button>
+    </div>
+    <div class="modal-body" id="modalBody"></div>
+  </div>
+</div>
+
 <script>
+/* ============ DATA: NAMAZ + DUAS ============ */
 const DATA = [
-{id:"s1",cat:"নামাজ",title:"অজু",arabic:"",bangla:"নামাজের পূর্বশর্ত পবিত্রতা। অজু ছাড়া নামাজ কবুল হয় না।",meaning:"সূরা মায়িদা: ৬ ও সহীহ হাদীসে অজুর নির্দেশ।",source:"সূরা মায়িদা: ৬"},
-{id:"s2",cat:"নামাজ",title:"নিয়ত ও তাকবীরে তাহরীমা",arabic:"আল্লাহু আকবার",bangla:"কিবলামুখী হয়ে মনে মনে নিয়ত করুন। দুই হাত উঠিয়ে আল্লাহু আকবার বলে শুরু করুন।",meaning:"আল্লাহ সর্বশ্রেষ্ঠ।",source:"সহীহ হাদীস"},
-{id:"s3",cat:"নামাজ",title:"সানা",arabic:"সুবহানাকা আল্লাহুম্মা ওয়া বিহামদিকা, ওয়া তাবারাকাসমুকা, ওয়া তা'আলা জাদুকা, ওয়া লা ইলাহা গাইরুকা",bangla:"তাকবীরের পর হাত বাঁধা অবস্থায় সানা পড়ুন।",meaning:"হে আল্লাহ! আপনার প্রশংসা ও পবিত্রতার বর্ণনা করছি, আপনার নাম বরকতময়, আপনার মর্যাদা সুউচ্চ এবং আপনি ছাড়া কোনো সত্য উপাস্য নেই।",source:"সহীহ হাদীস"},
-{id:"s4",cat:"নামাজ",title:"কিরাত: সূরা ফাতিহা",arabic:"বিসমিল্লাহির রাহমানির রাহীম",bangla:"আউযুবিল্লাহ ও বিসমিল্লাহ পড়ে সূরা ফাতিহা ও অন্য সূরা তিলাওয়াত করুন।",meaning:"পরম করুণাময় অসীম দয়ালু আল্লাহর নামে।",source:"সূরা ফাতিহা"},
-{id:"s5",cat:"নামাজ",title:"রুকু",arabic:"সুবহানা রব্বিয়াল আযীম",bangla:"আল্লাহু আকবার বলে রুকুতে যান। পিঠ সোজা রাখুন, হাঁটু শক্ত করে ধরুন। কমপক্ষে ১ বার, ৩ বার সুন্নাত।",meaning:"আমার মহান রবের পবিত্রতা বর্ণনা করছি।",source:"সহীহ হাদীস"},
-{id:"s6",cat:"নামাজ",title:"রুকু থেকে ওঠা (কওমা)",arabic:"সামিয়াল্লাহু লিমান হামিদাহ; রব্বানা ওয়ালাকাল হামদ",bangla:"রুকু থেকে মাথা উঠিয়ে সোজা হয়ে দাঁড়ান।",meaning:"আল্লাহ তার কথা শুনেছেন, যে তাঁর প্রশংসা করেছে। হে আমাদের রব! সকল প্রশংসা আপনারই।",source:"সহীহ হাদীস"},
-{id:"s7",cat:"নামাজ",title:"সিজদা",arabic:"সুবহানা রব্বিয়াল আলা",bangla:"আল্লাহু আকবার বলে সিজদায় যান। সাতটি অঙ্গ মাটিতে রাখুন। কমপক্ষে ১ বার, ৩ বার সুন্নাত।",meaning:"আমার সর্বোচ্চ রবের পবিত্রতা বর্ণনা করছি।",source:"সহীহ হাদীস"},
-{id:"s8",cat:"নামাজ",title:"দুই সিজদার মাঝে বসা",arabic:"রব্বিগফিরলী",bangla:"প্রথম সিজদা থেকে উঠে বাম পায়ের উপর বসুন, ডান পা খাড়া রাখুন।",meaning:"হে আমার রব! আমাকে ক্ষমা করুন।",source:"সহীহ হাদীস"},
-{id:"s9",cat:"নামাজ",title:"তাশাহহুদ (আত্তাহিয়্যাতু)",arabic:"আত্তাহিয়্যাতু লিল্লাহি ওয়াস্সালাওয়াতু ওয়াত্তায়্যিবাতু... আশহাদু আল্লা ইলাহা ইল্লাল্লাহু ওয়া আশহাদু আন্না মুহাম্মাদান আবদুহু ওয়া রাসূলুহু",bangla:"দ্বিতীয় সিজদা থেকে উঠে বসে তাশাহহুদ পড়ুন। ডান হাতের তর্জনী দিয়ে ইশারা করুন।",meaning:"সকল ইবাদত আল্লাহর জন্য। আমি সাক্ষ্য দিচ্ছি আল্লাহ ছাড়া কোনো সত্য উপাস্য নেই এবং মুহাম্মাদ (ﷺ) তাঁর বান্দা ও রাসূল।",source:"সহীহ হাদীস"},
-{id:"s10",cat:"নামাজ",title:"দরূদ শরীফ",arabic:"আল্লাহুম্মা সল্লি আলা মুহাম্মাদিও ওয়া আলা আলি মুহাম্মাদিন...",bangla:"তাশাহহুদের পর নবী করীম (ﷺ)-এর উপর দরূদ পাঠ করুন।",meaning:"হে আল্লাহ! মুহাম্মাদ ও তাঁর পরিবারের উপর রহমত ও বরকত বর্ষণ করুন।",source:"সহীহ হাদীস"},
-{id:"s11",cat:"নামাজ",title:"দোয়া মাসূরা",arabic:"আল্লাহুম্মা ইন্নী যলামতু নাফসী যুলমান কাসীরা... ফাগফিরলী মাগফিরাতাম মিন ইনদিকা ওয়ারহামনী",bangla:"দরূদের পর দোয়া মাসূরা পড়ুন।",meaning:"হে আল্লাহ! আমি নিজের উপর অনেক জুলুম করেছি। আপনি ছাড়া কেউ গুনাহ ক্ষমা করতে পারে না। আমাকে ক্ষমা করুন ও রহম করুন।",source:"সহীহ হাদীস"},
-{id:"s12",cat:"নামাজ",title:"সালাম ফেরানো",arabic:"আসসালামু আলাইকুম ওয়া রাহমাতুল্লাহ",bangla:"ডানে ও বামে মুখ ফিরিয়ে সালাম ফেরান।",meaning:"আপনাদের উপর শান্তি ও আল্লাহর রহমত বর্ষিত হোক।",source:"সহীহ হাদীস"},
-{id:"d1",cat:"দোয়া",title:"ক্ষমা ও রহমতের দোয়া",arabic:"আল্লাহুম্মাগফিরলী, ওয়ারহামনী, ওয়াজবুরনী, ওয়াহদিনী, ওয়ারযুকনী",bangla:"দৈনন্দিন জীবনে ক্ষমা, রহমত, হেদায়াত ও রিযিকের দোয়া।",meaning:"হে আল্লাহ! আমাকে ক্ষমা করুন, রহম করুন, ক্ষয়ক্ষতি পূরণ করুন, হেদায়াত করুন এবং রিযিক দান করুন।",source:"সহীহ হাদীস"},
-{id:"d2",cat:"দোয়া",title:"জান্নাত ও জাহান্নাম থেকে মুক্তির দোয়া",arabic:"রব্বানা আতিনা ফিদ্দুনইয়া হাসানাতাও ওয়া ফিল আখিরাতি হাসানাতাও ওয়া কিনা আযাবান নার",bangla:"দুনিয়া ও আখিরাতের কল্যাণ এবং জাহান্নাম থেকে মুক্তির দোয়া।",meaning:"হে আমাদের রব! আমাদের দুনিয়াতে কল্যাণ দান করুন, আখিরাতেও কল্যাণ দান করুন এবং জাহান্নামের আযাব থেকে রক্ষা করুন।",source:"সূরা বাকারা: ২০১"},
-{id:"d3",cat:"দোয়া",title:"পিতা-মাতার জন্য দোয়া",arabic:"রব্বিরহামহুমা কামা রাব্বায়ানি সাগীরা",bangla:"পিতা-মাতার জন্য রহমতের দোয়া।",meaning:"হে আমার রব! তাদের প্রতি রহম করুন, যেমন তারা শৈশবে আমাকে লালন-পালন করেছেন।",source:"সূরা ইসরা: ২৪"}
+  // Namaz Steps
+  {id:"s1",cat:"নামাজ",title:"অজু",arabic:"",bangla:"নামাজের পূর্বশর্ত পবিত্রতা। অজু ছাড়া নামাজ কবুল হয় না। মুখ, হাত, মাথা মাসেহ ও পা ধৌত করতে হয়।",meaning:"সূরা মায়িদা: ৬ ও সহীহ হাদীসে অজুর নির্দেশ এসেছে।",source:"সূরা মায়িদা: ৬; সহীহ হাদীস"},
+  {id:"s2",cat:"নামাজ",title:"নিয়ত ও তাকবীরে তাহরীমা",arabic:"اللَّهُ أَكْبَرُ",bangla:"কিবলামুখী হয়ে মনে মনে নামাজের নিয়ত করুন। দুই হাত উঠিয়ে আল্লাহু আকবার বলে নামাজ শুরু করুন।",meaning:"আল্লাহ সর্বশ্রেষ্ঠ।",source:"সহীহ হাদীস"},
+  {id:"s3",cat:"নামাজ",title:"সানা",arabic:"سُبْحَانَكَ اللَّهُمَّ وَبِحَمْدِكَ، وَتَبَارَكَ اسْمُكَ، وَتَعَالَى جَدُّكَ، وَلَا إِلَهَ غَيْرُكَ",bangla:"তাকবীরের পর হাত বাঁধা অবস্থায় সানা পড়ুন।",meaning:"হে আল্লাহ! আপনার প্রশংসা ও পবিত্রতার বর্ণনা করছি, আপনার নাম বরকতময়, আপনার মর্যাদা সুউচ্চ এবং আপনি ছাড়া কোনো সত্য উপাস্য নেই।",source:"সহীহ হাদীস"},
+  {id:"s4",cat:"নামাজ",title:"কিরাত: সূরা ফাতিহা ও অন্য সূরা",arabic:"بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ",bangla:"আউযুবিল্লাহ ও বিসমিল্লাহ পড়ে সূরা ফাতিহা এবং অন্য একটি সূরা/আয়াত তিলাওয়াত করুন।",meaning:"পরম করুণাময় অসীম দয়ালু আল্লাহর নামে।",source:"সূরা ফাতিহা; সহীহ হাদীস"},
+  {id:"s5",cat:"নামাজ",title:"রুকু",arabic:"سُبْحَانَ رَبِّيَ الْعَظِيمِ",bangla:"আল্লাহু আকবার বলে রুকুতে যান। পিঠ সোজা রাখুন, হাঁটু শক্ত করে ধরুন। কমপক্ষে ১ বার, ৩ বার সুন্নাত।",meaning:"আমার মহান রবের পবিত্রতা বর্ণনা করছি।",source:"সহীহ হাদীস"},
+  {id:"s6",cat:"নামাজ",title:"রুকু থেকে ওঠা (কওমা)",arabic:"سَمِعَ اللَّهُ لِمَنْ حَمِدَهُ، رَبَّنَا وَلَكَ الْحَمْدُ",bangla:"রুকু থেকে মাথা উঠিয়ে সোজা হয়ে দাঁড়ান।",meaning:"আল্লাহ তার কথা শুনেছেন, যে তাঁর প্রশংসা করেছে। হে আমাদের রব! সকল প্রশংসা আপনারই।",source:"সহীহ হাদীস"},
+  {id:"s7",cat:"নামাজ",title:"সিজদা",arabic:"سُبْحَانَ رَبِّيَ الْأَعْلَى",bangla:"আল্লাহু আকবার বলে সিজদায় যান। সাতটি অঙ্গ মাটিতে রাখুন। কমপক্ষে ১ বার, ৩ বার সুন্নাত।",meaning:"আমার সর্বোচ্চ রবের পবিত্রতা বর্ণনা করছি।",source:"সহীহ হাদীস"},
+  {id:"s8",cat:"নামাজ",title:"দুই সিজদার মাঝে বসা (জলসা)",arabic:"رَبِّ اغْفِرْ لِي",bangla:"প্রথম সিজদা থেকে উঠে বাম পায়ের উপর বসুন, ডান পা খাড়া রাখুন।",meaning:"হে আমার রব! আমাকে ক্ষমা করুন।",source:"সহীহ হাদীস"},
+  {id:"s9",cat:"নামাজ",title:"তাশাহহুদ (আত্তাহিয়্যাতু)",arabic:"التَّحِيَّاتُ لِلَّهِ وَالصَّلَوَاتُ وَالطَّيِّبَاتُ... أَشْهَدُ أَنْ لَا إِلَهَ إِلَّا اللَّهُ وَأَشْهَدُ أَنَّ مُحَمَّدًا عَبْدُهُ وَرَسُولُهُ",bangla:"দ্বিতীয় সিজদা থেকে উঠে বসে তাশাহহুদ পড়ুন। ডান হাতের তর্জনী দিয়ে ইশারা করুন।",meaning:"সকল ইবাদত আল্লাহর জন্য। আমি সাক্ষ্য দিচ্ছি আল্লাহ ছাড়া কোনো সত্য উপাস্য নেই এবং মুহাম্মাদ (ﷺ) তাঁর বান্দা ও রাসূল।",source:"সহীহ হাদীস"},
+  {id:"s10",cat:"নামাজ",title:"দরূদ শরীফ",arabic:"اللَّهُمَّ صَلِّ عَلَى مُحَمَّدٍ وَعَلَى آلِ مُحَمَّدٍ...",bangla:"তাশাহহুদের পর নবী করীম (ﷺ)-এর উপর দরূদ পাঠ করুন।",meaning:"হে আল্লাহ! মুহাম্মাদ ও তাঁর পরিবারের উপর রহমত ও বরকত বর্ষণ করুন।",source:"সহীহ হাদীস"},
+  {id:"s11",cat:"নামাজ",title:"দোয়া মাসূরা",arabic:"اللَّهُمَّ إِنِّي ظَلَمْتُ نَفْسِي ظُلْمًا كَثِيرًا... فَاغْفِرْ لِي مَغْفِرَةً مِنْ عِنْدِكَ وَارْحَمْنِي",bangla:"দরূদের পর দোয়া মাসূরা পড়ুন।",meaning:"হে আল্লাহ! আমি নিজের উপর অনেক জুলুম করেছি। আপনি ছাড়া কেউ গুনাহ ক্ষমা করতে পারে না। আমাকে ক্ষমা করুন ও রহম করুন।",source:"সহীহ হাদীস"},
+  {id:"s12",cat:"নামাজ",title:"সালাম ফেরানো",arabic:"السَّلَامُ عَلَيْكُمْ وَرَحْمَةُ اللَّهِ",bangla:"ডানে ও বামে মুখ ফিরিয়ে সালাম ফেরান।",meaning:"আপনাদের উপর শান্তি ও আল্লাহর রহমত বর্ষিত হোক।",source:"সহীহ হাদীস"},
+
+  // Duas
+  {id:"d1",cat:"দোয়া",title:"ক্ষমা ও রহমতের দোয়া",arabic:"اللَّهُمَّ اغْفِرْ لِي، وَارْحَمْنِي، وَاجْبُرْنِي، وَاهْدِنِي، وَارْزُقْنِي",bangla:"দৈনন্দিন জীবনে ক্ষমা, রহমত, হেদায়াত ও রিযিকের দোয়া।",meaning:"হে আল্লাহ! আমাকে ক্ষমা করুন, রহমত করুন, ক্ষয়ক্ষতি পূরণ করুন, হেদায়াত করুন এবং রিযিক দান করুন।",source:"সহীহ মুসলিম"},
+  {id:"d2",cat:"দোয়া",title:"দুনিয়া ও আখিরাতের কল্যাণের দোয়া",arabic:"رَبَّنَا آتِنَا فِي الدُّنْيَا حَسَنَةً وَفِي الْآخِرَةِ حَسَنَةً وَقِنَا عَذَابَ النَّارِ",bangla:"দুনিয়া ও আখিরাতের কল্যাণ এবং জাহান্নাম থেকে মুক্তির দোয়া।",meaning:"হে আমাদের রব! আমাদের দুনিয়াতে কল্যাণ দান করুন, আখিরাতেও কল্যাণ দান করুন এবং জাহান্নামের আযাব থেকে রক্ষা করুন।",source:"সূরা বাকারা: ২০১"},
+  {id:"d3",cat:"দোয়া",title:"পিতা-মাতার জন্য দোয়া",arabic:"رَبِّ ارْحَمْهُمَا كَمَا رَبَّيَانِي صَغِيرًا",bangla:"পিতা-মাতার জন্য রহমতের দোয়া।",meaning:"হে আমার রব! তাদের প্রতি রহম করুন, যেমন তারা শৈশবে আমাকে লালন-পালন করেছেন।",source:"সূরা ইসরা: ২৪"},
+  {id:"d4",cat:"দোয়া",title:"ঘুম থেকে ওঠার দোয়া",arabic:"الْحَمْدُ لِلَّهِ الَّذِي أَحْيَانَا بَعْدَ مَا أَمَاتَنَا وَإِلَيْهِ النُّشُورُ",bangla:"সকালে ঘুম থেকে উঠে পড়ার দোয়া।",meaning:"সমস্ত প্রশংসা আল্লাহর, যিনি মৃত্যুর (ঘুমের) পর আমাদের জীবিত করেছেন এবং তাঁরই কাছে প্রত্যাবর্তন।",source:"সহীহ বুখারী"},
+  {id:"d5",cat:"দোয়া",title:"ঘুমানোর দোয়া",arabic:"بِاسْمِكَ اللَّهُمَّ أَمُوتُ وَأَحْيَا",bangla:"রাতে ঘুমানোর আগে পড়ার দোয়া।",meaning:"হে আল্লাহ! আপনার নামেই আমি মরি (ঘুমাই) এবং জীবিত হই (জাগরি)।",source:"সহীহ বুখারী"},
+  {id:"d6",cat:"দোয়া",title:"খাবার শুরুর দোয়া",arabic:"بِسْمِ اللَّهِ",bangla:"খাওয়ার শুরুতে বিসমিল্লাহ বলা।",meaning:"আল্লাহর নামে (শুরু করছি)।",source:"সহীহ বুখারী ও মুসলিম"},
+  {id:"d7",cat:"দোয়া",title:"খাবার শেষের দোয়া",arabic:"الْحَمْدُ لِلَّهِ الَّذِي أَطْعَمَنَا وَسَقَانَا وَجَعَلَنَا مُسْلِمِينَ",bangla:"খাওয়া শেষে আল্লাহর প্রশংসা করা।",meaning:"সমস্ত প্রশংসা আল্লাহর, যিনি আমাদের খাওয়ালেন, পান করালেন এবং মুসলিম বানালেন।",source:"সুনানে আবু দাউদ"},
+  {id:"d8",cat:"দোয়া",title:"মসজিদে প্রবেশের দোয়া",arabic:"اللَّهُمَّ افْتَحْ لِي أَبْوَابَ رَحْمَتِكَ",bangla:"মসজিদে ঢোকার সময় ডান পা আগে দিয়ে পড়ুন।",meaning:"হে আল্লাহ! আমার জন্য আপনার রহমতের দরজাগুলো খুলে দিন।",source:"সহীহ মুসলিম"},
+  {id:"d9",cat:"দোয়া",title:"মসজিদ থেকে বের হওয়ার দোয়া",arabic:"اللَّهُمَّ إِنِّي أَسْأَلُكَ مِنْ فَضْلِكَ",bangla:"মসজিদ থেকে বের হওয়ার সময় বাম পা আগে দিয়ে পড়ুন।",meaning:"হে আল্লাহ! আমি আপনার অনুগ্রহ প্রার্থনা করছি।",source:"সহীহ মুসলিম"},
+  {id:"d10",cat:"দোয়া",title:"টয়লেটে প্রবেশের দোয়া",arabic:"اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنَ الْخُبُثِ وَالْخَبَائِثِ",bangla:"বাথরুমে ঢোকার সময় বাম পা আগে দিয়ে পড়ুন।",meaning:"হে আল্লাহ! আমি আপনার কাছে অপবিত্র নর ও নারী শয়তান থেকে আশ্রয় চাই।",source:"সহীহ বুখারী ও মুসলিম"},
+  {id:"d11",cat:"দোয়া",title:"সকাল-সন্ধ্যার দোয়া (সাইয়িদুল ইস্তিগফার)",arabic:"اللَّهُمَّ أَنْتَ رَبِّي لَا إِلَهَ إِلَّا أَنْتَ، خَلَقْتَنِي وَأَنَا عَبْدُكَ...",bangla:"সকাল ও সন্ধ্যায় পড়ার শ্রেষ্ঠ ইস্তিগফারের দোয়া।",meaning:"হে আল্লাহ! আপনি আমার রব, আপনি ছাড়া কোনো উপাস্য নেই। আপনি আমাকে সৃষ্টি করেছেন, আমি আপনার বান্দা...",source:"সহীহ বুখারী"},
+  {id:"d12",cat:"দোয়া",title:"বিপদ ও দুশ্চিন্তার দোয়া",arabic:"لَا إِلَهَ إِلَّا اللَّهُ الْعَظِيمُ الْحَلِيمُ، لَا إِلَهَ إِلَّا اللَّهُ رَبُّ الْعَرْشِ الْعَظِيمِ...",bangla:"বড় বিপদ বা দুশ্চিন্তায় পড়ার দোয়া।",meaning:"মহান ও সহনশীল আল্লাহ ছাড়া কোনো উপাস্য নেই; মহান আরশের রব আল্লাহ ছাড়া কোনো উপাসক নেই...",source:"সহীহ বুখারী ও মুসলিম"}
 ];
 
+/* ============ THEME ============ */
 const savedTheme = localStorage.getItem('ascend-theme') || 'dark';
 document.documentElement.setAttribute('data-theme', savedTheme);
 const themeToggle = document.getElementById('themeToggle');
@@ -153,40 +232,54 @@ themeToggle.addEventListener('click', () => {
   themeToggle.textContent = next === 'dark' ? '☀️' : '🌙';
 });
 
+/* ============ LIST + DUA + CHAT ============ */
 const cardsEl = document.getElementById('cards');
 const searchEl = document.getElementById('search');
 const chatBox = document.getElementById('chatBox');
 const chatInput = document.getElementById('chatInput');
 const sendBtn = document.getElementById('sendBtn');
+let activeCat = 'all';
 
-function cardHTML(i){ return `<div class="card"><h3>${i.title}</h3>${i.arabic?`<div class="arabic">${i.arabic}</div>`:''}<div class="label">বাংলা নির্দেশনা</div><div>${i.bangla}</div><div class="label">অর্থ</div><div>${i.meaning}</div><div class="source">সূত্র: ${i.source}</div></div>`; }
+function cardHTML(i){ return `<div class="card"><h3>${i.title} <span style="font-size:11px;color:var(--muted);font-weight:400">[${i.cat}]</span></h3>${i.arabic?`<div class="arabic">${i.arabic}</div>`:''}<div class="label">বাংলা নির্দেশনা</div><div>${i.bangla}</div><div class="label">অর্থ</div><div>${i.meaning}</div><div class="source">সূত্র: ${i.source}</div></div>`; }
 function render(list){ cardsEl.innerHTML = list.length ? list.map(cardHTML).join('') : '<div class="card">কিছু পাওয়া যায়নি।</div>'; }
-function searchData(q){
-  q = q.trim().toLowerCase(); if(!q) return DATA;
+
+function searchData(q, cat = activeCat){
+  q = q.trim().toLowerCase();
+  let pool = cat === 'all' ? DATA : DATA.filter(i => i.cat === cat);
+  if(!q) return pool;
   const terms = q.split(/\s+/).filter(Boolean);
-  return DATA.map(i => {
-    const txt = `${i.title} ${i.bangla} ${i.meaning} ${i.arabic} ${i.source}`.toLowerCase();
+  return pool.map(i => {
+    const txt = `${i.title} ${i.bangla} ${i.meaning} ${i.arabic} ${i.source} ${i.cat}`.toLowerCase();
     let sc = 0; terms.forEach(t => { if(txt.includes(t)) sc++; });
     return {i, sc};
   }).filter(x => x.sc > 0).sort((a,b) => b.sc - a.sc).map(x => x.i);
 }
+
 searchEl.addEventListener('input', () => render(searchData(searchEl.value)));
+document.querySelectorAll('#catChips .chip').forEach(chip => {
+  chip.addEventListener('click', () => {
+    document.querySelectorAll('#catChips .chip').forEach(c => c.classList.remove('active'));
+    chip.classList.add('active');
+    activeCat = chip.dataset.cat;
+    render(searchData(searchEl.value));
+  });
+});
 render(DATA);
 
 function addMsg(t, c){ const d = document.createElement('div'); d.className = `msg ${c}`; d.innerHTML = t; chatBox.appendChild(d); chatBox.scrollTop = chatBox.scrollHeight; }
 function botAnswer(q){
-  const r = searchData(q);
-  if(!r.length) return 'দুঃখিত, ডেটা পাওয়া যায়নি। চেষ্টা করুন: অজু, সানা, রুকু, সিজদা, তাশাহহুদ, দোয়া।';
+  const r = searchData(q, 'all');
+  if(!r.length) return 'দুঃখিত, ডেটা পাওয়া যায়নি। চেষ্টা করুন: অজু, সানা, রুকু, সিজদা, তাশাহহুদ, ঘুমের দোয়া, খাবারের দোয়া।';
   return r.slice(0,2).map(i => `<b>${i.title}</b><br>${i.arabic?`<span class="arabic">${i.arabic}</span><br>`:''}${i.bangla}<br><i>অর্থ:</i> ${i.meaning}<br><small>সূত্র: ${i.source}</small>`).join('<hr>');
 }
 function sendChat(){ const q = chatInput.value.trim(); if(!q) return; addMsg(q, 'user'); chatInput.value = ''; setTimeout(() => addMsg(botAnswer(q), 'bot'), 250); }
 sendBtn.addEventListener('click', sendChat);
 chatInput.addEventListener('keydown', e => { if(e.key === 'Enter') sendChat(); });
-addMsg('আসসালামু আলাইকুম। আমি <b>Ascend 🕌 Namaz o Dowa</b>।', 'bot');
+addMsg('আসসালামু আলাইকুম। আমি <b>Ascend 🕌 Namaz o Dowa</b>। নামাজ, দোয়া বা সূরা সম্পর্কে প্রশ্ন করুন।', 'bot');
 
+/* ============ PRAYER TIMES ============ */
 const METHODS = { Bangladesh: 1, Pakistan: 1, India: 1, 'Saudi Arabia': 4, UAE: 4, Qatar: 4, Kuwait: 4, 'United States': 2, Canada: 2, 'United Kingdom': 15, Turkey: 13, Egypt: 5, Indonesia: 20, Malaysia: 17, default: 3 };
 const methodFor = c => METHODS[c] || METHODS.default;
-
 const IFB = {
   Dhaka:{bn:'ঢাকা',off:0}, Chattogram:{bn:'চট্টগ্রাম',off:-5}, Sylhet:{bn:'সিলেট',off:-6},
   Rajshahi:{bn:'রাজশাহী',off:6}, Khulna:{bn:'খুলনা',off:2}, Barishal:{bn:'বরিশাল',off:2},
@@ -195,7 +288,6 @@ const IFB = {
   Panchagarh:{bn:'পঞ্চগড়',off:10}, Thakurgaon:{bn:'ঠাকুরগাঁও',off:10}, Dinajpur:{bn:'দিনাজপুর',off:10}
 };
 const COUNTRIES = ['Bangladesh','India','Pakistan','Saudi Arabia','United Arab Emirates','United Kingdom','United States','Canada','Australia','Malaysia','Indonesia','Turkey','Egypt','Qatar','Kuwait','South Africa','France','Germany','Italy','Spain','Russia','China','Japan','South Korea','Brazil','Nigeria','Kenya','Morocco','Nepal','Sri Lanka','Singapore','Thailand','Philippines','New Zealand','Norway','Sweden','Netherlands','Belgium','Switzerland','Poland','Ireland'];
-
 const FALLBACK = { Fajr:'05:12', Dhuhr:'12:05', Asr:'15:20', Maghrib:'17:15', Isha:'18:40', Sunrise:'06:35' };
 let currentPrayers = null;
 let currentMode = 'bd';
@@ -326,7 +418,6 @@ async function enableNotifications(){
   const perm = await Notification.requestPermission();
   if(perm !== 'granted'){ alert('পারমিশন দেওয়া হয়নি'); return; }
   if(currentPrayers) scheduleLocal(currentPrayers);
-
   try {
     const r = await fetch('/api/vapid-public-key');
     if(r.ok){
@@ -374,17 +465,152 @@ function initTimes(){
   loadBD();
 }
 
+/* ============ QURAN / 114 SURAHS ============ */
+let quranData = null;
+const BN_SURAH_MAP = {
+  1:"ফাতিহা", 2:"বাকারা", 3:"আলে ইমরান", 4:"নিসা", 5:"মায়িদা", 6:"আনআম", 7:"আরাফ", 8:"আনফাল", 9:"তাওবা", 10:"ইউনুস",
+  11:"হুদ", 12:"ইউসুফ", 13:"রাদ", 14:"ইবরাহিম", 15:"হিজর", 16:"নাহল", 17:"ইসরা", 18:"কাহফ", 19:"মারইয়াম", 20:"তাহা",
+  21:"আম্বিয়া", 22:"হাজ্জ", 23:"মুমিনুন", 24:"নূর", 25:"ফুরকান", 26:"শুআরা", 27:"নামল", 28:"কাসাস", 29:"আনকাবুত", 30:"রূম",
+  31:"লুকমান", 32:"সাজদা", 33:"আহযাব", 34:"সাবা", 35:"ফাতির", 36:"ইয়াসিন", 37:"সাফফাত", 38:"সাদ", 39:"যুমার", 40:"গাফির",
+  41:"ফুসসিলাত", 42:"শূরা", 43:"যুখরুফ", 44:"দুখান", 45:"জাসিয়া", 46:"আহকাফ", 47:"মুহাম্মাদ", 48:"ফাতহ", 49:"হুজুরাত", 50:"কাফ",
+  51:"যারিয়াত", 52:"তূর", 53:"নাজম", 54:"কামার", 55:"রাহমান", 56:"ওয়াকিয়া", 57:"হাদিদ", 58:"মুজাদালা", 59:"হাশর", 60:"মুমতাহিনা",
+  61:"সাফ", 62:"জুমুআ", 63:"মুনাফিকুন", 64:"তাগাবুন", 65:"তালাক", 66:"তাহরিম", 67:"মুলক", 68:"কালাম", 69:"হাক্কা", 70:"মাআরিজ",
+  71:"নূহ", 72:"জিন্ন", 73:"মুযযাম্মিল", 74:"মুদ্দাসসির", 75:"কিয়ামাহ", 76:"ইনসান", 77:"মুরসালাত", 78:"নাবা", 79:"নাযিআত", 80:"আবাসা",
+  81:"তাকভীর", 82:"ইনফিতার", 83:"মুতাফফিফীন", 84:"ইনশিকাক", 85:"বুরূজ", 86:"তারিক", 87:"আলা", 88:"গাশিয়া", 89:"ফাজর", 90:"বালাদ",
+  91:"শামস", 92:"লাইল", 93:"দুহা", 94:"ইনশিরাহ", 95:"তীন", 96:"আলাক", 97:"কদর", 98:"বাইয়িনা", 99:"যিলযাল", 100:"আদিয়াত",
+  101:"কারিআহ", 102:"তাকাসুর", 103:"আসর", 104:"হুমাযা", 105:"ফীল", 106:"কুরাইশ", 107:"মাউন", 108:"কাউসার", 109:"কাফিরুন", 110:"নাসর",
+  111:"লাহাব", 112:"ইখলাস", 113:"ফালাক", 114:"নাস"
+};
+
+async function loadQuranData(){
+  if(quranData) return quranData;
+  const res = await fetch('./quran.json', { cache: 'force-cache' });
+  if(!res.ok) throw new Error('quran.json পাওয়া যায়নি');
+  quranData = await res.json();
+  return quranData;
+}
+
+function renderSurahList(filter = ''){
+  if(!quranData) return;
+  const q = filter.trim().toLowerCase();
+  const items = quranData.filter(s => {
+    const bnName = BN_SURAH_MAP[s.number] || '';
+    const hay = `${s.number} ${s.nameEnglish} ${s.nameArabic} ${s.nameTranslation} ${bnName}`.toLowerCase();
+    return !q || hay.includes(q);
+  });
+
+  const container = document.getElementById('surahList');
+  if(!items.length){
+    container.innerHTML = '<div class="card">কোনো সূরা পাওয়া যায়নি।</div>';
+    return;
+  }
+
+  container.innerHTML = items.map(s => `
+    <div class="surah-item" data-num="${s.number}">
+      <div class="surah-num">${s.number}</div>
+      <div class="surah-info">
+        <div class="surah-en">${BN_SURAH_MAP[s.number] || s.nameEnglish} <span style="color:var(--muted);font-weight:400;font-size:12px">(${s.nameEnglish})</span></div>
+        <div class="surah-bn">${s.revelationType === 'Meccan' ? 'মাক্কী' : 'মাদানী'} • ${s.ayahCount} আয়াত</div>
+      </div>
+      <div class="surah-ar">${s.nameArabic.replace('سُورَةُ ','')}</div>
+    </div>
+  `).join('');
+
+  container.querySelectorAll('.surah-item').forEach(el => {
+    el.addEventListener('click', () => openSurah(Number(el.dataset.num)));
+  });
+}
+
+function openSurah(num){
+  if(!quranData) return;
+  const s = quranData.find(x => x.number === num);
+  if(!s) return;
+
+  document.getElementById('modalTitle').textContent = `${num}. ${BN_SURAH_MAP[num] || s.nameEnglish} (${s.nameEnglish})`;
+
+  const showBismillah = num !== 1 && num !== 9;
+  const bodyHTML = `
+    <div class="surah-banner">
+      <div class="b-ar">${s.nameArabic}</div>
+      <div class="b-en">${BN_SURAH_MAP[num] || ''} — ${s.nameEnglish}</div>
+      <div class="b-meta">${s.revelationType === 'Meccan' ? 'মাক্কী সূরা' : 'মাদানী সূরা'} • ${s.ayahCount} আয়াত • ${s.nameTranslation}</div>
+    </div>
+    <div class="audio-wrap">
+      <audio controls preload="none" src="https://cdn.islamic.network/quran/audio-surah/128/ar.alafasy/${num}.mp3"></audio>
+    </div>
+    ${showBismillah ? `<div class="bismillah">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div>` : ''}
+    ${s.ayahs.map(a => `
+      <div class="ayah">
+        <div class="ayah-top">
+          <span class="ayah-badge">আয়াত ${a.number}</span>
+        </div>
+        <div class="ayah-ar">${a.arabic}</div>
+        <div class="ayah-bn">${a.bangla}</div>
+      </div>
+    `).join('')}
+  `;
+
+  document.getElementById('modalBody').innerHTML = bodyHTML;
+  document.getElementById('modalBody').scrollTop = 0;
+  document.getElementById('surahModal').classList.remove('hidden');
+}
+
+function initQuickChips(){
+  const box = document.getElementById('quickChips');
+  const quick = [1, 2, 18, 36, 55, 67, 112, 113, 114];
+  box.innerHTML = quick.map(n =>
+    `<button class="chip" data-num="${n}">${n}. ${BN_SURAH_MAP[n]}</button>`
+  ).join('');
+  box.querySelectorAll('.chip').forEach(btn => {
+    btn.addEventListener('click', () => openSurah(Number(btn.dataset.num)));
+  });
+}
+
+let surahInited = false;
+async function initSurah(){
+  if(surahInited) return;
+  initQuickChips();
+
+  const listEl = document.getElementById('surahList');
+  document.getElementById('surahSearch').addEventListener('input', e => renderSurahList(e.target.value));
+
+  try {
+    await loadQuranData();
+    surahInited = true;
+    renderSurahList();
+  } catch(e) {
+    listEl.innerHTML = `<div class="card" style="border-color:#ef4444">
+      <h3 style="color:#ef4444">⚠ quran.json লোড হয়নি</h3>
+      <p>নিশ্চিত করুন <code>public/quran.json</code> ফাইলটি GitHub-এ আপলোড করা আছে।</p>
+      <p style="font-size:12px;color:var(--muted)">Error: ${e.message}</p>
+    </div>`;
+  }
+}
+
+document.getElementById('modalClose').addEventListener('click', () => {
+  document.getElementById('surahModal').classList.add('hidden');
+});
+document.getElementById('surahModal').addEventListener('click', e => {
+  if(e.target.id === 'surahModal') document.getElementById('surahModal').classList.add('hidden');
+});
+
+/* ============ TABS & EVENTS ============ */
 document.querySelectorAll('.tab').forEach(btn => {
   btn.addEventListener('click', () => {
     document.querySelectorAll('.tab').forEach(b => b.classList.remove('active'));
     btn.classList.add('active');
     const t = btn.dataset.tab;
+
     document.getElementById('listSection').classList.toggle('hidden', t !== 'list');
+    document.getElementById('surahSection').classList.toggle('hidden', t !== 'surah');
     document.getElementById('timesSection').classList.toggle('hidden', t !== 'times');
     document.getElementById('chatSection').classList.toggle('hidden', t !== 'chat');
+
     if(t === 'times') initTimes();
+    if(t === 'surah') initSurah();
   });
 });
+
 document.getElementById('modeBD').addEventListener('click', () => {
   currentMode = 'bd';
   document.getElementById('modeBD').classList.add('active');
