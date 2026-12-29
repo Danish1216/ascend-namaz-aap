@@ -364,3 +364,222 @@
     }).filter(x => x.sc > 0).sort((a,b) => b.sc - a.sc).map(x => x.i);
   };
 })();
+/* ============ ENGLISH HIJRI DATE + PRAYER COUNTDOWN ============ */
+(function () {
+  const HIJRI_EN_MONTHS = {
+    1: "Muharram", 2: "Safar", 3: "Rabi' al-Awwal", 4: "Rabi' al-Thani",
+    5: "Jumada al-Awwal", 6: "Jumada al-Thani", 7: "Rajab", 8: "Sha'ban",
+    9: "Ramadan", 10: "Shawwal", 11: "Dhu al-Qi'dah", 12: "Dhu al-Hijjah"
+  };
+
+  const BN_DIGITS = ["০","১","২","৩","৪","৫","৬","৭","৮","৯"];
+  const toBn = s => String(s).replace(/\d/g, d => BN_DIGITS[d]);
+  const pad2 = n => String(n).padStart(2, "0");
+
+  function getEnglishHijri(date) {
+    try {
+      const fmt = new Intl.DateTimeFormat("en-u-ca-islamic-umalqura", {
+        day: "numeric", month: "numeric", year: "numeric"
+      });
+      const parts = fmt.formatToParts(date);
+      let day = 1, month = 7, year = 1448;
+      parts.forEach(p => {
+        if (p.type === "day") day = parseInt(p.value, 10);
+        if (p.type === "month") month = parseInt(p.value, 10);
+        if (p.type === "year") year = parseInt(p.value.replace(/[^\d]/g, ""), 10);
+      });
+      const weekday = date.toLocaleDateString("en-GB", { weekday: "long" });
+      const monthName = HIJRI_EN_MONTHS[month] || "";
+      return `${weekday}, ${day} ${monthName} ${year} AH`;
+    } catch (e) {
+      return "";
+    }
+  }
+
+  function parseMinutes(t) {
+    const clean = String(t || "00:00").split(" ")[0];
+    const [h, m] = clean.split(":").map(Number);
+    return (isNaN(h) ? 0 : h) * 60 + (isNaN(m) ? 0 : m);
+  }
+
+  function getPrayersList() {
+    try {
+      if (typeof currentPrayers !== "undefined" && Array.isArray(currentPrayers) && currentPrayers.length === 5) {
+        return currentPrayers;
+      }
+    } catch (e) {}
+    const cards = document.querySelectorAll("#prayerCards .prayer-card");
+    const arr = [];
+    cards.forEach(c => {
+      const bn = c.querySelector(".p-name")?.textContent?.trim() || "";
+      const en = c.querySelector(".p-en")?.textContent?.trim() || "";
+      const ar = c.querySelector(".p-ar")?.textContent?.trim() || "";
+      const start = c.querySelector(".p-time")?.textContent?.trim() || "";
+      const end = (c.querySelector(".p-end")?.textContent?.trim() || "").replace(/[^0-9:]/g, "");
+      if (bn && start) arr.push({ bn, en, ar, start, end });
+    });
+    return arr;
+  }
+
+  function calcCurrentPrayer(prayers, now) {
+    if (!prayers || prayers.length < 5) return null;
+
+    const map = {};
+    prayers.forEach((p, idx) => {
+      const k = (p.en || "").toLowerCase();
+      if (k) map[k] = p;
+      else map[["fajr","dhuhr","asr","maghrib","isha"][idx]] = p;
+    });
+
+    const fajr = map.fajr || prayers[0];
+    const dhuhr = map.dhuhr || prayers[1];
+    const asr = map.asr || prayers[2];
+    const maghrib = map.maghrib || prayers[3];
+    const isha = map.isha || prayers[4];
+
+    const nowSec = now.getHours() * 3600 + now.getMinutes() * 60 + now.getSeconds();
+    const nowMin = nowSec / 60;
+
+    const fStart = parseMinutes(fajr.start), fEnd = parseMinutes(fajr.end);
+    const dStart = parseMinutes(dhuhr.start), dEnd = parseMinutes(dhuhr.end);
+    const aStart = parseMinutes(asr.start), aEnd = parseMinutes(asr.end);
+    const mStart = parseMinutes(maghrib.start), mEnd = parseMinutes(maghrib.end);
+    const iStart = parseMinutes(isha.start), iEnd = parseMinutes(isha.end || fajr.start);
+
+    if (nowMin >= fStart && nowMin < fEnd) {
+      return { prayer: fajr, active: true, elapsed: nowSec - fStart * 60, total: (fEnd - fStart) * 60, endStr: fajr.end };
+    }
+    if (nowMin >= dStart && nowMin < dEnd) {
+      return { prayer: dhuhr, active: true, elapsed: nowSec - dStart * 60, total: (dEnd - dStart) * 60, endStr: dhuhr.end };
+    }
+    if (nowMin >= aStart && nowMin < aEnd) {
+      return { prayer: asr, active: true, elapsed: nowSec - aStart * 60, total: (aEnd - aStart) * 60, endStr: asr.end };
+    }
+    if (nowMin >= mStart && nowMin < mEnd) {
+      return { prayer: maghrib, active: true, elapsed: nowSec - mStart * 60, total: (mEnd - mStart) * 60, endStr: maghrib.end };
+    }
+    if (nowMin >= iStart) {
+      const total = (1440 - iStart + fStart) * 60;
+      const elapsed = nowSec - iStart * 60;
+      return { prayer: isha, active: true, elapsed, total, endStr: isha.end || fajr.start };
+    }
+    if (nowMin < fStart) {
+      const total = (1440 - iStart + fStart) * 60;
+      const elapsed = (1440 - iStart) * 60 + nowSec;
+      return { prayer: isha, active: true, elapsed, total, endStr: isha.end || fajr.start };
+    }
+
+    return {
+      prayer: dhuhr, active: false,
+      elapsed: nowSec - fEnd * 60,
+      total: (dStart - fEnd) * 60,
+      endStr: dhuhr.start
+    };
+  }
+
+  function formatLeft(sec) {
+    sec = Math.max(0, Math.floor(sec));
+    const h = Math.floor(sec / 3600);
+    const m = Math.floor((sec % 3600) / 60);
+    const s = sec % 60;
+    if (h > 0) return `${toBn(pad2(h))} ঘণ্টা ${toBn(pad2(m))} মিনিট ${toBn(pad2(s))} সেকেন্ড`;
+    return `${toBn(pad2(m))} মিনিট ${toBn(pad2(s))} সেকেন্ড`;
+  }
+
+  const st = document.createElement("style");
+  st.textContent = `
+    .prayer-left-box {
+      margin-top: 10px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: var(--input-bg);
+      border: 1px solid var(--border);
+      text-align: center;
+    }
+    .prayer-left-title {
+      font-size: 13px;
+      color: var(--accent);
+      font-weight: 700;
+    }
+    .prayer-left-time {
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--accent2);
+      margin: 4px 0;
+    }
+    .prayer-progress {
+      width: 100%;
+      height: 7px;
+      background: var(--card);
+      border-radius: 6px;
+      overflow: hidden;
+      margin-top: 6px;
+      border: 1px solid var(--border);
+    }
+    .prayer-progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--accent), var(--accent2));
+      width: 0%;
+      transition: width 0.5s;
+    }
+    .prayer-left-sub {
+      font-size: 11px;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+  `;
+  document.head.appendChild(st);
+
+  function renderDateAndCountdown() {
+    const n = new Date();
+
+    const dateLine = document.getElementById("dateLine");
+    const clockLine = document.getElementById("clockLine");
+    if (dateLine) {
+      const enGreg = n.toLocaleDateString("en-GB", { weekday: "long", day: "numeric", month: "long", year: "numeric" });
+      const bnGreg = n.toLocaleDateString("bn-BD", { weekday: "long", day: "numeric", month: "long", year: "numeric" });
+      const enHijri = getEnglishHijri(n);
+      dateLine.innerHTML = `
+        <div>📅 ${bnGreg} | ${enGreg}</div>
+        <div style="font-size:13px;color:var(--accent2);margin-top:3px;direction:ltr">🌙 ${enHijri}</div>
+      `;
+    }
+
+    if (clockLine) {
+      const tEn = n.toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit", second: "2-digit" });
+      const tBn = toBn(tEn);
+
+      const prayers = getPrayersList();
+      const state = calcCurrentPrayer(prayers, n);
+      let statusHTML = "";
+
+      if (state) {
+        const leftSec = Math.max(0, state.total - state.elapsed);
+        const pct = Math.min(100, Math.max(0, (state.elapsed / state.total) * 100));
+        const title = state.active
+          ? `🕌 চলমান ওয়াক্ত: ${state.prayer.bn} (${state.prayer.en})`
+          : `⏳ পরবর্তী ওয়াক্ত: ${state.prayer.bn} (${state.prayer.en})`;
+        const sub = state.active
+          ? `শেষ সময়: ${state.endStr}`
+          : `শুরু হবে: ${state.prayer.start}`;
+
+        statusHTML = `
+          <div class="prayer-left-box">
+            <div class="prayer-left-title">${title}</div>
+            <div class="prayer-left-time">⏳ ${formatLeft(leftSec)} বাকি</div>
+            <div class="prayer-progress"><div class="prayer-progress-fill" style="width:${pct.toFixed(1)}%"></div></div>
+            <div class="prayer-left-sub">${sub} • অতিবাহিত ${toBn(Math.round(pct))}%</div>
+          </div>
+        `;
+      }
+
+      clockLine.innerHTML = `<div>🕐 ${tBn} | ${tEn}</div>${statusHTML}`;
+    }
+  }
+
+  window.updateDateTime = renderDateAndCountdown;
+
+  setInterval(renderDateAndCountdown, 1000);
+  document.addEventListener("DOMContentLoaded", renderDateAndCountdown);
+  setTimeout(renderDateAndCountdown, 500);
+})();
