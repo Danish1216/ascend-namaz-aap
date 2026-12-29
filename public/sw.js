@@ -1,4 +1,4 @@
-const CACHE = 'ascend-v4';
+const CACHE = 'ascend-v5';
 const ASSETS = ['./', './index.html', './manifest.json', './icon.svg', './quran.json'];
 
 self.addEventListener('install', e => {
@@ -29,14 +29,24 @@ self.addEventListener('push', e => {
   try { data = e.data ? e.data.json() : {}; }
   catch { data = { title: 'নামাজের সময়', body: e.data?.text() || '' }; }
   const title = data.title || '🕌 নামাজের সময় হয়েছে';
-  e.waitUntil(self.registration.showNotification(title, {
-    body: data.body || '',
-    icon: data.icon || './icon.svg',
-    badge: './icon.svg',
-    tag: data.tag || 'prayer',
-    data: data.data || {},
-    requireInteraction: true
-  }));
+
+  e.waitUntil((async () => {
+    // Tell open app tabs to play Azan audio
+    const clientsList = await self.clients.matchAll({ type: 'window', includeUncontrolled: true });
+    clientsList.forEach(c => c.postMessage({
+      type: 'PLAY_AZAN',
+      prayer: data.prayer || null
+    }));
+
+    await self.registration.showNotification(title, {
+      body: data.body || '',
+      icon: data.icon || './icon.svg',
+      badge: './icon.svg',
+      tag: data.tag || 'prayer',
+      data: data.data || {},
+      requireInteraction: true
+    });
+  })());
 });
 
 self.addEventListener('notificationclick', e => {
