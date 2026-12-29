@@ -310,3 +310,57 @@
   }
   setTimeout(mountUI, 800);
 })();
+
+/* ============ BANGLISH SMART SEARCH FIX ============ */
+(function(){
+  const MAP = {
+    'ghumanor':'ঘুমানোর','ghumer':'ঘুমের','ghuman':'ঘুমান','ghum':'ঘুম',
+    'dowa':'দোয়া','dua':'দোয়া','doa':'দোয়া','duaa':'দোয়া',
+    'namaz':'নামাজ','namaj':'নামাজ','salat':'নামাজ','namazer':'নামাজের',
+    'oju':'অজু','ozu':'অজু','wudu':'অজু','ojur':'অজুর',
+    'sana':'সানা','ruku':'রুকু','rukoo':'রুকু','rukur':'রুকুর',
+    'sijda':'সিজদা','sajda':'সিজদা','sijdah':'সিজদা',
+    'tashahhud':'তাশাহহুদ','attahiyat':'তাশাহহুদ','attahiyatu':'তাশাহহুদ',
+    'darud':'দরূদ','duruud':'দরূদ','dorud':'দরূদ',
+    'masura':'মাসূরা','doya':'দোয়া',
+    'khabarer':'খাবারের','khabar':'খাবার','khawa':'খাবার','khaowa':'খাবার',
+    'uthar':'ওঠার','utha':'ওঠা','theke':'থেকে',
+    'masjid':'মসজিদ','mosjid':'মসজিদ','moshjid':'মসজিদ',
+    'toilet':'টয়লেট','bathroom':'টয়লেট',
+    'pitamatar':'পিতা-মাতার','pita':'পিতা','mata':'মাতা',
+    'sokal':'সকাল','shokal':'সকাল','raat':'রাত','rat':'রাত','rate':'রাতে',
+    'bipod':'বিপদ','duchinta':'দুশ্চিন্তা','pareshani':'দুশ্চিন্তা',
+    'salam':'সালাম','allah':'আল্লাহ','nabi':'নবী',
+    'sura':'সূরা','surah':'সূরা','quran':'কুরআন','kuran':'কুরআন'
+  };
+
+  function bnConvert(q){
+    let out = (q || '').toLowerCase();
+    out = out.replace(/ghum theke utha/g, 'ঘুম থেকে ওঠা');
+    out = out.replace(/ghum theke uthar/g, 'ঘুম থেকে ওঠার');
+    Object.keys(MAP).sort((a,b)=>b.length-a.length).forEach(k=>{
+      out = out.replace(new RegExp('\\b'+k+'\\b','g'), MAP[k]);
+    });
+    return out;
+  }
+
+  window.searchData = function(q, cat){
+    const active = cat || (typeof activeCat !== 'undefined' ? activeCat : 'all');
+    q = (q || '').trim().toLowerCase();
+    const pool = active === 'all' ? DATA : DATA.filter(i => i.cat === active);
+    if(!q) return pool;
+
+    const conv = bnConvert(q);
+    const terms = [...new Set([...q.split(/\s+/), ...conv.split(/\s+/)])].filter(Boolean);
+
+    return pool.map(i => {
+      const txt = `${i.title} ${i.bangla} ${i.meaning} ${i.arabic} ${i.source} ${i.cat}`.toLowerCase();
+      let sc = 0;
+      terms.forEach(t => {
+        if(txt.includes(t)) sc += 2;
+        else if(t.length > 2 && txt.includes(t.slice(0, Math.min(4, t.length)))) sc += 1;
+      });
+      return {i, sc};
+    }).filter(x => x.sc > 0).sort((a,b) => b.sc - a.sc).map(x => x.i);
+  };
+})();
