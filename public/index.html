@@ -243,14 +243,58 @@ let activeCat = 'all';
 function cardHTML(i){ return `<div class="card"><h3>${i.title} <span style="font-size:11px;color:var(--muted);font-weight:400">[${i.cat}]</span></h3>${i.arabic?`<div class="arabic">${i.arabic}</div>`:''}<div class="label">বাংলা নির্দেশনা</div><div>${i.bangla}</div><div class="label">অর্থ</div><div>${i.meaning}</div><div class="source">সূত্র: ${i.source}</div></div>`; }
 function render(list){ cardsEl.innerHTML = list.length ? list.map(cardHTML).join('') : '<div class="card">কিছু পাওয়া যায়নি।</div>'; }
 
+/* ============ BANGLISH → BENGALI SMART SEARCH ============ */
+const BANGLISH_MAP = {
+  'ghumanor':'ঘুমানোর', 'ghumer':'ঘুমের', 'ghuman':'ঘুমান', 'ghum':'ঘুম',
+  'dowa':'দোয়া', 'dua':'দোয়া', 'doa':'দোয়া', 'duaa':'দোয়া',
+  'namaz':'নামাজ', 'namaj':'নামাজ', 'salat':'নামাজ', 'namazer':'নামাজের',
+  'oju':'অজু', 'ozu':'অজু', 'wudu':'অজু', 'ojur':'অজুর',
+  'sana':'সানা', 'ruku':'রুকু', 'rukoo':'রুকু', 'rukur':'রুকুর',
+  'sijda':'সিজদা', 'sajda':'সিজদা', 'sijdah':'সিজদা',
+  'tashahhud':'তাশাহহুদ', 'attahiyat':'তাশাহহুদ', 'attahiyatu':'তাশাহহুদ',
+  'darud':'দরূদ', 'duruud':'দরূদ', 'dorud':'দরূদ',
+  'masura':'মাসূরা', 'doya':'দোয়া',
+  'khabarer':'খাবারের', 'khabar':'খাবার', 'khawa':'খাবার', 'khaowa':'খাবার',
+  'uthar':'ওঠার', 'utha':'ওঠা', 'theke':'থেকে',
+  'masjid':'মসজিদ', 'mosjid':'মসজিদ', 'moshjid':'মসজিদ',
+  'toilet':'টয়লেট', 'bathroom':'টয়লেট',
+  'baba':'পিতা', 'ma':'মাতা', 'pitamatar':'পিতা-মাতার', 'pita':'পিতা', 'mata':'মাতা',
+  'sokal':'সকাল', 'shokal':'সকাল', 'raat':'রাত', 'rat':'রাত', 'rate':'রাতে',
+  'bipod':'বিপদ', 'duchinta':'দুশ্চিন্তা', 'pareshani':'দুশ্চিন্তা',
+  'salam':'সালাম', 'allah':'আল্লাহ', 'nabi':'নবী',
+  'sura':'সূরা', 'surah':'সূরা', 'quran':'কুরআন', 'kuran':'কুরআন',
+  'bhai':'ভাই', 'khodalai':'আল্লাহ'
+};
+
+function banglishToBengali(q){
+  let out = q.toLowerCase();
+  // Multi-word phrases first
+  out = out.replace(/ghum theke utha/g, 'ঘুম থেকে ওঠা');
+  out = out.replace(/ghum theke uthar/g, 'ঘুম থেকে ওঠার');
+  Object.keys(BANGLISH_MAP).sort((a,b) => b.length - a.length).forEach(key => {
+    const re = new RegExp('\\b' + key + '\\b', 'g');
+    out = out.replace(re, BANGLISH_MAP[key]);
+  });
+  return out;
+}
+
 function searchData(q, cat = activeCat){
   q = q.trim().toLowerCase();
   let pool = cat === 'all' ? DATA : DATA.filter(i => i.cat === cat);
   if(!q) return pool;
-  const terms = q.split(/\s+/).filter(Boolean);
+
+  const converted = banglishToBengali(q);
+  // Combine original terms + converted terms
+  const terms = [...new Set([...q.split(/\s+/), ...converted.split(/\s+/)])].filter(Boolean);
+
   return pool.map(i => {
     const txt = `${i.title} ${i.bangla} ${i.meaning} ${i.arabic} ${i.source} ${i.cat}`.toLowerCase();
-    let sc = 0; terms.forEach(t => { if(txt.includes(t)) sc++; });
+    let sc = 0;
+    terms.forEach(t => {
+      if(txt.includes(t)) sc += 2;
+      // Partial match bonus for Bengali converted words
+      if(t.length > 2 && txt.includes(t.slice(0, 3))) sc += 1;
+    });
     return {i, sc};
   }).filter(x => x.sc > 0).sort((a,b) => b.sc - a.sc).map(x => x.i);
 }
