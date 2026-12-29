@@ -1,4 +1,4 @@
-const CACHE = 'ascend-v9';
+const CACHE = 'ascend-v11';
 const ASSETS = ['./', './index.html', './manifest.json', './icon.svg', './quran.json'];
 
 self.addEventListener('install', e => {
