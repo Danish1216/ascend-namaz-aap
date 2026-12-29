@@ -679,6 +679,61 @@ if('serviceWorker' in navigator){
   window.addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(console.error));
 }
 </script>
+  <!-- ===== FOOTER: ASCEND TECHNOLOGY LTD. ===== -->
+<style>
+  .ascend-footer{
+    margin-top: 28px;
+    padding: 20px 16px 90px;
+    text-align: center;
+    border-top: 1px solid var(--border);
+    background: linear-gradient(180deg, transparent, rgba(11,61,46,0.35));
+    backdrop-filter: blur(8px);
+  }
+  .ascend-footer .af-line1{
+    font-size: 12px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  .ascend-footer .af-name{
+    font-size: 18px;
+    font-weight: 800;
+    margin: 4px 0 2px;
+    background: linear-gradient(90deg, var(--accent), var(--accent2));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  .ascend-footer .af-company{
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 1.2px;
+    color: var(--text);
+    margin-top: 2px;
+  }
+  .ascend-footer .af-tagline{
+    font-size: 12px;
+    color: var(--accent2);
+    letter-spacing: 0.6px;
+    margin-top: 6px;
+    opacity: 0.95;
+  }
+  .ascend-footer .af-divider{
+    width: 60px;
+    height: 2px;
+    margin: 8px auto;
+    border-radius: 2px;
+    background: linear-gradient(90deg, var(--accent), var(--accent2));
+  }
+</style>
+
+<footer class="ascend-footer">
+  <div class="af-line1">Designed &amp; Developed by</div>
+  <div class="af-name">Danish Ahmed</div>
+  <div class="af-divider"></div>
+  <div class="af-company">ASCEND TECHNOLOGY LTD.</div>
+  <div class="af-tagline">Innovation • Technology • Excellence</div>
+</footer>
 <script src="azan.js"></script>
 </body>
 </html>
